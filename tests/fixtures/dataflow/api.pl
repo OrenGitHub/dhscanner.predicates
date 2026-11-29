@@ -243,6 +243,66 @@ must(dataflow_inter_path(startloc_12_30_endloc_12_47_src_slash_Web_slash_Control
 % the source reaches no param it is not passed to
 must_not(dataflow_inter_path(startloc_12_30_endloc_12_47_src_slash_Web_slash_Controllers_slash_AccountController_dot_cs, startloc_5_62_endloc_5_75_src_slash_Web_slash_Controllers_slash_BaseController_dot_cs, _)).
 
+% -----------------------------------------------------------------------------
+% inter-procedural, a call on a typed receiver dispatched to the implementor
+% ( src/Web/Controllers/ReportsController.cs, src/Services/*.cs )
+%
+% class ReportsController
+%   private readonly IExporter _exporter;
+%   public Task Export(string name)                  :8, name = 8:24-8:35
+%     return _exporter.SaveAsync(name);              :10, arg = 10:36-10:40
+% interface IExporter                                IExporter.cs
+%   Task SaveAsync(string name);                     :5, name = 5:20-5:31
+% class CsvExporter : IExporter                      CsvExporter.cs
+%   public Task SaveAsync(string n)                  :7, n = 7:27-7:35
+%     using var w = new StreamWriter(n);             :9, arg = 9:40-9:41
+% class PdfExporter                                  PdfExporter.cs ( no IExporter )
+%   public Task SaveAsync(string n)                  :4, n = 4:27-4:35
+%     File.Delete(n);                                :6, arg = 6:21-6:22
+kb_class_def(startloc_3_1_endloc_12_2_src_slash_Web_slash_Controllers_slash_ReportsController_dot_cs, 'ReportsController', 'src/Web/Controllers/ReportsController.cs').
+kb_method_of_class(startloc_8_5_endloc_11_6_src_slash_Web_slash_Controllers_slash_ReportsController_dot_cs, startloc_3_1_endloc_12_2_src_slash_Web_slash_Controllers_slash_ReportsController_dot_cs).
+kb_method_has_name(startloc_8_5_endloc_11_6_src_slash_Web_slash_Controllers_slash_ReportsController_dot_cs, 'Export').
+kb_param_i_of_callable(startloc_8_24_endloc_8_35_src_slash_Web_slash_Controllers_slash_ReportsController_dot_cs, 0, startloc_8_5_endloc_11_6_src_slash_Web_slash_Controllers_slash_ReportsController_dot_cs).
+kb_call_resolved(startloc_10_16_endloc_10_41_src_slash_Web_slash_Controllers_slash_ReportsController_dot_cs, '<1st-party>[src/Services/IExporter.cs].IExporter.SaveAsync').
+kb_call_method_of_1st_party_imported_name(startloc_10_16_endloc_10_41_src_slash_Web_slash_Controllers_slash_ReportsController_dot_cs, 'SaveAsync', 'IExporter', 'src/Services/IExporter.cs').
+kb_called_from(startloc_10_16_endloc_10_41_src_slash_Web_slash_Controllers_slash_ReportsController_dot_cs, startloc_8_5_endloc_11_6_src_slash_Web_slash_Controllers_slash_ReportsController_dot_cs).
+kb_arg_i_for_call(startloc_10_36_endloc_10_40_src_slash_Web_slash_Controllers_slash_ReportsController_dot_cs, 0, startloc_10_16_endloc_10_41_src_slash_Web_slash_Controllers_slash_ReportsController_dot_cs).
+kb_dataflow_edge(startloc_8_24_endloc_8_35_src_slash_Web_slash_Controllers_slash_ReportsController_dot_cs, startloc_10_36_endloc_10_40_src_slash_Web_slash_Controllers_slash_ReportsController_dot_cs).
+
+kb_class_def(startloc_3_1_endloc_6_2_src_slash_Services_slash_IExporter_dot_cs, 'IExporter', 'src/Services/IExporter.cs').
+kb_method_of_class(startloc_5_5_endloc_5_33_src_slash_Services_slash_IExporter_dot_cs, startloc_3_1_endloc_6_2_src_slash_Services_slash_IExporter_dot_cs).
+kb_method_has_name(startloc_5_5_endloc_5_33_src_slash_Services_slash_IExporter_dot_cs, 'SaveAsync').
+kb_param_i_of_callable(startloc_5_20_endloc_5_31_src_slash_Services_slash_IExporter_dot_cs, 0, startloc_5_5_endloc_5_33_src_slash_Services_slash_IExporter_dot_cs).
+
+kb_class_def(startloc_5_1_endloc_12_2_src_slash_Services_slash_CsvExporter_dot_cs, 'CsvExporter', 'src/Services/CsvExporter.cs').
+kb_class_has_1st_party_super(startloc_5_1_endloc_12_2_src_slash_Services_slash_CsvExporter_dot_cs, 'IExporter', 'src/Services/IExporter.cs').
+kb_method_of_class(startloc_7_5_endloc_11_6_src_slash_Services_slash_CsvExporter_dot_cs, startloc_5_1_endloc_12_2_src_slash_Services_slash_CsvExporter_dot_cs).
+kb_method_has_name(startloc_7_5_endloc_11_6_src_slash_Services_slash_CsvExporter_dot_cs, 'SaveAsync').
+kb_param_i_of_callable(startloc_7_27_endloc_7_35_src_slash_Services_slash_CsvExporter_dot_cs, 0, startloc_7_5_endloc_11_6_src_slash_Services_slash_CsvExporter_dot_cs).
+kb_call_resolved(startloc_9_23_endloc_9_42_src_slash_Services_slash_CsvExporter_dot_cs, 'StreamWriter').
+kb_arg_i_for_call(startloc_9_40_endloc_9_41_src_slash_Services_slash_CsvExporter_dot_cs, 0, startloc_9_23_endloc_9_42_src_slash_Services_slash_CsvExporter_dot_cs).
+kb_dataflow_edge(startloc_7_27_endloc_7_35_src_slash_Services_slash_CsvExporter_dot_cs, startloc_9_40_endloc_9_41_src_slash_Services_slash_CsvExporter_dot_cs).
+kb_dataflow_edge(startloc_9_40_endloc_9_41_src_slash_Services_slash_CsvExporter_dot_cs, startloc_9_23_endloc_9_42_src_slash_Services_slash_CsvExporter_dot_cs).
+
+kb_class_def(startloc_2_1_endloc_8_2_src_slash_Services_slash_PdfExporter_dot_cs, 'PdfExporter', 'src/Services/PdfExporter.cs').
+kb_method_of_class(startloc_4_5_endloc_7_6_src_slash_Services_slash_PdfExporter_dot_cs, startloc_2_1_endloc_8_2_src_slash_Services_slash_PdfExporter_dot_cs).
+kb_method_has_name(startloc_4_5_endloc_7_6_src_slash_Services_slash_PdfExporter_dot_cs, 'SaveAsync').
+kb_param_i_of_callable(startloc_4_27_endloc_4_35_src_slash_Services_slash_PdfExporter_dot_cs, 0, startloc_4_5_endloc_7_6_src_slash_Services_slash_PdfExporter_dot_cs).
+kb_dataflow_edge(startloc_4_27_endloc_4_35_src_slash_Services_slash_PdfExporter_dot_cs, startloc_6_21_endloc_6_22_src_slash_Services_slash_PdfExporter_dot_cs).
+
+% the arg reaches the implementor's param, and the interface's own
+must(dataflow_arg_to_param(startloc_10_36_endloc_10_40_src_slash_Web_slash_Controllers_slash_ReportsController_dot_cs, startloc_7_27_endloc_7_35_src_slash_Services_slash_CsvExporter_dot_cs)).
+must(dataflow_arg_to_param(startloc_10_36_endloc_10_40_src_slash_Web_slash_Controllers_slash_ReportsController_dot_cs, startloc_5_20_endloc_5_31_src_slash_Services_slash_IExporter_dot_cs)).
+% name -> _exporter.SaveAsync( name ) -> n -> new StreamWriter( n )
+must(dataflow_inter_path(startloc_8_24_endloc_8_35_src_slash_Web_slash_Controllers_slash_ReportsController_dot_cs, startloc_9_23_endloc_9_42_src_slash_Services_slash_CsvExporter_dot_cs,
+     [(startloc_8_24_endloc_8_35_src_slash_Web_slash_Controllers_slash_ReportsController_dot_cs, startloc_10_36_endloc_10_40_src_slash_Web_slash_Controllers_slash_ReportsController_dot_cs),
+      (startloc_10_36_endloc_10_40_src_slash_Web_slash_Controllers_slash_ReportsController_dot_cs, startloc_7_27_endloc_7_35_src_slash_Services_slash_CsvExporter_dot_cs),
+      (startloc_7_27_endloc_7_35_src_slash_Services_slash_CsvExporter_dot_cs, startloc_9_40_endloc_9_41_src_slash_Services_slash_CsvExporter_dot_cs),
+      (startloc_9_40_endloc_9_41_src_slash_Services_slash_CsvExporter_dot_cs, startloc_9_23_endloc_9_42_src_slash_Services_slash_CsvExporter_dot_cs)])).
+% a same named method of a class outside the receiver's tree is no callee
+must_not(dataflow_arg_to_param(startloc_10_36_endloc_10_40_src_slash_Web_slash_Controllers_slash_ReportsController_dot_cs, startloc_4_27_endloc_4_35_src_slash_Services_slash_PdfExporter_dot_cs)).
+must_not(dataflow_inter_path(startloc_8_24_endloc_8_35_src_slash_Web_slash_Controllers_slash_ReportsController_dot_cs, startloc_6_21_endloc_6_22_src_slash_Services_slash_PdfExporter_dot_cs, _)).
+
 % ---------------------------------------------------------------------------
 % two arg -> param hops ( dataflow_inter_path_2_hops/3 ) : app/batch.py
 %

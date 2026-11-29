@@ -3,6 +3,18 @@
 Semver, see [CONTRIBUTING.md](CONTRIBUTING.md#versioning). Every release
 records the kbgen version whose `kb_*` facts it targets ( `tests/kb_schema.pl` ).
 
+## v5.2.0
+
+Targets: dhscanner-kbgen 2.10.0 ( no new facts ).
+
+- `dataflow/api.pl`: `dataflow_inter_callee/2` resolves a call on a typed
+  1st party receiver by virtual dispatch, as the callgraph already does
+  ( `callgraph_java_receiver_class/3`, `callgraph_java_dispatch_class/2`,
+  `callgraph_java_lookup/3` ) : an arg passed to a method called through an
+  interface ( or base class ) field flows to the param of each 1st party
+  implementor's method. Before, the dataflow stopped at the interface call
+  while the callgraph reached the implementor.
+
 ## v5.1.0
 
 Targets: dhscanner-kbgen 2.10.0 ( no new facts ). Needs parsers >= 1.1.72

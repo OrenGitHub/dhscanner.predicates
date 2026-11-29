@@ -138,8 +138,8 @@ dataflow_first_per_node([B-Rev|Rest], Seen, Next) :-
     ),
     dataflow_first_per_node(Rest, [B|Seen], Next1).
 
-% the 1st party callable a call resolves to, the call bound ( same three ways as
-% `dataflow_inter_edge_from_arg_to_param/2` below )
+% the 1st party callable a call resolves to, the call bound ( the three ways of
+% `dataflow_inter_edge_from_arg_to_param/2` below, plus virtual dispatch )
 dataflow_inter_callee(Call, Func) :-
     kb_call_1st_party_func_defined_in_dir(Call, FuncName, FuncDefinedInDir),
     kb_func_def(Func, FuncName, _, FuncDefinedInDir).
@@ -148,6 +148,19 @@ dataflow_inter_callee(Call, Func) :-
     kb_func_def(Func, FuncName, FuncDefinedInFile, _).
 dataflow_inter_callee(Call, Method) :-
     callgraph_class_method_callee(Call, Method).
+
+% a call on a typed 1st party receiver, the call bound : the method as looked
+% up from the declared class ( or interface ) and from each 1st party subclass
+% ( implementor ), the edges `callgraph_java_dispatch/2` gives the callgraph :
+%
+%     private readonly IExporter _exporter;
+%     _exporter.SaveAsync( name )             Call, receiver typed IExporter
+%     class CsvExporter : IExporter
+%         public Task SaveAsync( string n )   Method ( the implementor's )
+dataflow_inter_callee(Call, Method) :-
+    callgraph_java_receiver_class(Call, Class, Name),
+    callgraph_java_dispatch_class(Class, Dispatched),
+    callgraph_java_lookup(Dispatched, Name, Method).
 
 dataflow_inter_edge(U, V) :- dataflow_inter_edge_from_arg_to_param(U, V).
 dataflow_inter_edge(U, V) :- dataflow_inter_edge_from_return_to_call(U, V).
