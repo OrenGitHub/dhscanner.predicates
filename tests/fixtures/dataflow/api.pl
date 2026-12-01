@@ -354,3 +354,32 @@ must_not(dataflow_inter_path_2_hops(startloc_6_12_endloc_6_15_app_slash_batch_do
 must_not(dataflow_inter_path_2_hops(startloc_40_12_endloc_40_35_app_slash_views_dot_py, startloc_4_15_endloc_4_18_app_slash_utils_dot_py, _)).
 % reach : U itself first, with no edges
 must(( dataflow_reach(startloc_10_12_endloc_10_17_app_slash_batch_dot_py, 10, [First|_]), First == startloc_10_12_endloc_10_17_app_slash_batch_dot_py-[] )).
+
+% -----------------------------------------------------------------------------
+% a service locator : src/controllers/order.ts gets its service from a registry
+%
+%     const orders = lookup( 'order' );    1st party ( src/utils/index.ts ), :5
+%     orders.place( item );                    :6 , item arg 0
+%     orders.cancel( item );                   :7 , cancel defined twice in the repo
+%     lib( 'x' ).place( item );                :8 , lib is 3rd party
+kb_call_1st_party_func_defined_in_file(startloc_5_18_endloc_5_37_src_slash_controllers_slash_order_dot_ts, 'lookup', 'src/utils/index.ts').
+kb_call_method_of_return_value(startloc_6_3_endloc_6_23_src_slash_controllers_slash_order_dot_ts, 'place', startloc_5_18_endloc_5_37_src_slash_controllers_slash_order_dot_ts).
+kb_arg_i_for_call(startloc_6_16_endloc_6_20_src_slash_controllers_slash_order_dot_ts, 0, startloc_6_3_endloc_6_23_src_slash_controllers_slash_order_dot_ts).
+kb_call_method_of_return_value(startloc_7_3_endloc_7_24_src_slash_controllers_slash_order_dot_ts, 'cancel', startloc_5_18_endloc_5_37_src_slash_controllers_slash_order_dot_ts).
+kb_arg_i_for_call(startloc_7_17_endloc_7_21_src_slash_controllers_slash_order_dot_ts, 0, startloc_7_3_endloc_7_24_src_slash_controllers_slash_order_dot_ts).
+kb_call_resolved(startloc_8_3_endloc_8_13_src_slash_controllers_slash_order_dot_ts, 'lib').
+kb_call_method_of_return_value(startloc_8_3_endloc_8_26_src_slash_controllers_slash_order_dot_ts, 'place', startloc_8_3_endloc_8_13_src_slash_controllers_slash_order_dot_ts).
+kb_arg_i_for_call(startloc_8_20_endloc_8_24_src_slash_controllers_slash_order_dot_ts, 0, startloc_8_3_endloc_8_26_src_slash_controllers_slash_order_dot_ts).
+% src/services/order.ts : const place = async ( item ) => { ... } , const cancel = ( item ) => { ... }
+kb_func_def(startloc_3_15_endloc_9_2_src_slash_services_slash_order_dot_ts, 'place', 'src/services/order.ts', 'src/services').
+kb_param_i_of_callable(startloc_3_29_endloc_3_33_src_slash_services_slash_order_dot_ts, 0, startloc_3_15_endloc_9_2_src_slash_services_slash_order_dot_ts).
+kb_func_def(startloc_11_16_endloc_13_2_src_slash_services_slash_order_dot_ts, 'cancel', 'src/services/order.ts', 'src/services').
+kb_func_def(startloc_4_16_endloc_6_2_src_slash_services_slash_refund_dot_ts, 'cancel', 'src/services/refund.ts', 'src/services').
+
+% orders.place( item ) : the one place in the repo, item into its param
+must(dataflow_inter_callee(startloc_6_3_endloc_6_23_src_slash_controllers_slash_order_dot_ts, startloc_3_15_endloc_9_2_src_slash_services_slash_order_dot_ts)).
+must(dataflow_arg_to_param(startloc_6_16_endloc_6_20_src_slash_controllers_slash_order_dot_ts, startloc_3_29_endloc_3_33_src_slash_services_slash_order_dot_ts)).
+% orders.cancel( item ) : two cancel, no guess
+must_not(dataflow_inter_callee(startloc_7_3_endloc_7_24_src_slash_controllers_slash_order_dot_ts, _)).
+% lib( 'x' ).place( item ) : not a 1st party locator
+must_not(dataflow_inter_callee(startloc_8_3_endloc_8_26_src_slash_controllers_slash_order_dot_ts, _)).

@@ -3,6 +3,22 @@
 Semver, see [CONTRIBUTING.md](CONTRIBUTING.md#versioning). Every release
 records the kbgen version whose `kb_*` facts it targets ( `tests/kb_schema.pl` ).
 
+## v5.3.0
+
+Targets: dhscanner-kbgen 2.10.0 ( no new facts ). Full effect needs parsers
+>= 1.1.74 ( relative typescript imports ) and codegen >= 1.0.51 ( ternary
+typed by its branches ).
+
+- `endpoints/nodejs/koa.pl` ( new ): a koa handler is a callable whose
+  `ctx` param is a controller action ( a method of a dict literal, param 1
+  after the method name, or a `key: ( ctx ) => ...` pair ). Its `ctx` is user
+  input ( `endpoints_user_input_koa/1` ), and the handler is an
+  `endpoints_http/4` with an unknown verb and url ( `'{?}'` ).
+- `dataflow/api.pl`: `dataflow_inter_callee/2` resolves a method called on
+  what a 1st party call returns ( a service locator,
+  `lookup( 'order' ).place( item )` ) to the one 1st party function of that
+  name, and only when there is exactly one ( no method shares the name ).
+
 ## v5.2.0
 
 Targets: dhscanner-kbgen 2.10.0 ( no new facts ).

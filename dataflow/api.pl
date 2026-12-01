@@ -162,6 +162,27 @@ dataflow_inter_callee(Call, Method) :-
     callgraph_java_dispatch_class(Class, Dispatched),
     callgraph_java_lookup(Dispatched, Name, Method).
 
+% a method called on what a 1st party call returns, the call bound : a
+% service locator, whose returned object no static lookup can see,
+%
+%     const orders = lookup( 'order' );    a 1st party call, the object comes from a registry
+%     orders.place( item );                    Call
+%     const place = async ( item ) => { ... }  Func ( services/order.ts , exported in a dict )
+%
+% resolves to the one 1st party function of that name in the repo, and
+% only when there is exactly one ( no method shares the name either ).
+dataflow_inter_callee(Call, Func) :-
+    kb_call_method_of_return_value(Call, Name, Inner),
+    dataflow_1st_party_call(Inner),
+    dataflow_unique_func_named(Name, Func).
+
+dataflow_1st_party_call(Call) :- kb_call_1st_party_func_defined_in_file(Call, _, _), !.
+dataflow_1st_party_call(Call) :- kb_call_1st_party_func_defined_in_dir(Call, _, _), !.
+
+dataflow_unique_func_named(Name, Func) :-
+    findall(F, kb_func_def(F, Name, _, _), [Func]),
+    \+ kb_method_has_name(_, Name).
+
 dataflow_inter_edge(U, V) :- dataflow_inter_edge_from_arg_to_param(U, V).
 dataflow_inter_edge(U, V) :- dataflow_inter_edge_from_return_to_call(U, V).
 

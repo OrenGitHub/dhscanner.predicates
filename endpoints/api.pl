@@ -4,6 +4,7 @@
 :- [ 'predicates/endpoints/python/django' ].
 :- [ 'predicates/endpoints/nodejs/nextjs' ].
 :- [ 'predicates/endpoints/nodejs/express' ].
+:- [ 'predicates/endpoints/nodejs/koa' ].
 :- [ 'predicates/endpoints/golang/echo' ].
 :- [ 'predicates/endpoints/java/spring' ].
 :- [ 'predicates/endpoints/java/servlet' ].
@@ -39,6 +40,7 @@ endpoints_http_put(PutHandler, RequestObject, Url) :-
 endpoints_user_input(UserInput) :- endpoints_user_input_tornado(UserInput).
 endpoints_user_input(UserInput) :- endpoints_user_input_nextjs(UserInput).
 endpoints_user_input(UserInput) :- endpoints_user_input_express(UserInput).
+endpoints_user_input(UserInput) :- endpoints_user_input_koa(UserInput).
 endpoints_user_input(UserInput) :- endpoints_user_input_echo(UserInput).
 endpoints_user_input(UserInput) :- endpoints_user_input_spring(UserInput).
 endpoints_user_input(UserInput) :- endpoints_user_input_servlet(UserInput).
@@ -66,6 +68,7 @@ endpoints_http(Handler, Verb, Route, Url) :- endpoints_http_laravel(Handler, Ver
 endpoints_http(Handler, unknown, Request, '{?}') :-
     endpoints_http_servlet(Handler, Request),
     \+ endpoints_http_known_verb(Handler).
+endpoints_http(Handler, unknown, Ctx, '{?}') :- endpoints_http_koa(Handler, Ctx).
 
 endpoints_http_known_verb(Handler) :-
     member(Verb, [get, post, put, delete, patch]),
