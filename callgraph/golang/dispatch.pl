@@ -33,8 +33,8 @@
 %     s.sender.Send( to )                                     Call
 % -----------------------------------------------------------------------------
 callgraph_golang_dispatch(Caller, Callee) :-
-    callgraph_golang_callee(Call, Callee),
-    kb_called_from(Call, Caller).
+    kb_called_from(Call, Caller),
+    callgraph_golang_callee(Call, Callee).
 
 % the callee of a go method call, resolved as above
 callgraph_golang_callee(Call, Method) :-

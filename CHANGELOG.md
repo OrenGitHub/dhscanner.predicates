@@ -3,7 +3,16 @@
 Semver, see [CONTRIBUTING.md](CONTRIBUTING.md#versioning). Every release
 records the kbgen version whose `kb_*` facts it targets ( `tests/kb_schema.pl` ).
 
-## v7.0.0
+## v7.0.1
+
+Targets: dhscanner-kbgen 2.12.0 ( unchanged ).
+
+- `callgraph/golang/dispatch.pl`: `callgraph_golang_dispatch/2` binds the
+  caller's call sites first, like the java and class method edges. It resolved
+  every method call of the kb before filtering by the caller, so each callgraph
+  expansion walked the whole kb, on any language : the 10 hop reach from a
+  handler ( rails `params` of called helpers ) went from ~0.2 s to ~1 s per
+  handler on a large java kb, past the queryengine timeout on a large rails one.
 
 Targets: dhscanner-kbgen 2.12.0 ( new facts
 `kb_call_method_of_1st_party_dir_name/4`, `kb_class_defined_in_dir/2` ).
