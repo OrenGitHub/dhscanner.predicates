@@ -304,7 +304,7 @@ must_not(dataflow_arg_to_param(startloc_10_36_endloc_10_40_src_slash_Web_slash_C
 must_not(dataflow_inter_path(startloc_8_24_endloc_8_35_src_slash_Web_slash_Controllers_slash_ReportsController_dot_cs, startloc_6_21_endloc_6_22_src_slash_Services_slash_PdfExporter_dot_cs, _)).
 
 % ---------------------------------------------------------------------------
-% two arg -> param hops ( dataflow_inter_path_2_hops/3 ) : app/batch.py
+% two arg -> param hops : app/batch.py
 %
 %  1  def post( request ):
 %  2      items = request.items
@@ -336,7 +336,7 @@ kb_dataflow_edge(startloc_11_9_endloc_11_13_app_slash_batch_dot_py, startloc_12_
 kb_dataflow_edge(startloc_12_22_endloc_12_33_app_slash_batch_dot_py, startloc_12_9_endloc_12_34_app_slash_batch_dot_py).
 
 % request -> items -> export( _, items ) -> items -> render( items ) -> items -> item -> item['href'] -> requests.get
-must(dataflow_inter_path_2_hops(startloc_1_9_endloc_1_16_app_slash_batch_dot_py, startloc_12_9_endloc_12_34_app_slash_batch_dot_py,
+must(dataflow_inter_path(startloc_1_9_endloc_1_16_app_slash_batch_dot_py, startloc_12_9_endloc_12_34_app_slash_batch_dot_py,
      [(startloc_1_9_endloc_1_16_app_slash_batch_dot_py, startloc_2_13_endloc_2_26_app_slash_batch_dot_py),
       (startloc_2_13_endloc_2_26_app_slash_batch_dot_py, startloc_2_5_endloc_2_10_app_slash_batch_dot_py),
       (startloc_2_5_endloc_2_10_app_slash_batch_dot_py, startloc_6_17_endloc_6_22_app_slash_batch_dot_py),
@@ -345,13 +345,10 @@ must(dataflow_inter_path_2_hops(startloc_1_9_endloc_1_16_app_slash_batch_dot_py,
       (startloc_11_5_endloc_12_40_app_slash_batch_dot_py, startloc_11_9_endloc_11_13_app_slash_batch_dot_py),
       (startloc_11_9_endloc_11_13_app_slash_batch_dot_py, startloc_12_22_endloc_12_33_app_slash_batch_dot_py),
       (startloc_12_22_endloc_12_33_app_slash_batch_dot_py, startloc_12_9_endloc_12_34_app_slash_batch_dot_py)])).
-% one hop is not enough for it, dataflow_inter_path falls back to two
-must_not(dataflow_inter_path_1_hop(startloc_1_9_endloc_1_16_app_slash_batch_dot_py, startloc_12_9_endloc_12_34_app_slash_batch_dot_py, _)).
-must(dataflow_inter_path(startloc_1_9_endloc_1_16_app_slash_batch_dot_py, startloc_12_9_endloc_12_34_app_slash_batch_dot_py, _)).
 % key ( arg 0 of export ) never reaches render( items )
-must_not(dataflow_inter_path_2_hops(startloc_6_12_endloc_6_15_app_slash_batch_dot_py, startloc_12_9_endloc_12_34_app_slash_batch_dot_py, _)).
-% a 1 hop flow is not a 2 hops flow ( request.args.get -> run_user( name ) -> os.system( cmd ) )
-must_not(dataflow_inter_path_2_hops(startloc_40_12_endloc_40_35_app_slash_views_dot_py, startloc_4_15_endloc_4_18_app_slash_utils_dot_py, _)).
+must_not(dataflow_inter_path(startloc_6_12_endloc_6_15_app_slash_batch_dot_py, startloc_12_9_endloc_12_34_app_slash_batch_dot_py, _)).
+% a single answer, the shortest
+must(findall(P, dataflow_inter_path(startloc_1_9_endloc_1_16_app_slash_batch_dot_py, startloc_12_9_endloc_12_34_app_slash_batch_dot_py, P), [_])).
 % reach : U itself first, with no edges
 must(( dataflow_reach(startloc_10_12_endloc_10_17_app_slash_batch_dot_py, 10, [First|_]), First == startloc_10_12_endloc_10_17_app_slash_batch_dot_py-[] )).
 
@@ -490,3 +487,40 @@ kb_arg_i_for_call(startloc_7_14_endloc_7_17_store_slash_put_dot_go, 1, startloc_
 must(dataflow_arg_to_param(startloc_7_9_endloc_7_12_store_slash_put_dot_go, startloc_2_24_endloc_2_27_store_slash_put_dot_go)).
 must(dataflow_arg_to_param(startloc_7_14_endloc_7_17_store_slash_put_dot_go, startloc_2_36_endloc_2_40_store_slash_put_dot_go)).
 must_not(dataflow_arg_to_param(_, startloc_2_8_endloc_2_9_store_slash_put_dot_go)).
+
+% -----------------------------------------------------------------------------
+% four calls deep : app/jobs.py
+%
+%  1  def handle( request ):
+%  2      queue( request.name )        call 1
+%  4  def queue( n ):
+%  5      plan( n )                    call 2
+%  7  def plan( n ):
+%  8      run( n )                     call 3
+% 10  def run( n ):
+% 11      subprocess.call( n )         call 4 , V = n
+kb_func_def(startloc_4_1_endloc_5_14_app_slash_jobs_dot_py, queue, 'app/jobs.py', app).
+kb_func_def(startloc_7_1_endloc_8_13_app_slash_jobs_dot_py, plan, 'app/jobs.py', app).
+kb_func_def(startloc_10_1_endloc_11_24_app_slash_jobs_dot_py, run, 'app/jobs.py', app).
+kb_param_i_of_callable(startloc_4_11_endloc_4_12_app_slash_jobs_dot_py, 0, startloc_4_1_endloc_5_14_app_slash_jobs_dot_py).
+kb_param_i_of_callable(startloc_7_10_endloc_7_11_app_slash_jobs_dot_py, 0, startloc_7_1_endloc_8_13_app_slash_jobs_dot_py).
+kb_param_i_of_callable(startloc_10_9_endloc_10_10_app_slash_jobs_dot_py, 0, startloc_10_1_endloc_11_24_app_slash_jobs_dot_py).
+% request -> request.name , an arg of queue( .. )
+kb_dataflow_edge(startloc_1_12_endloc_1_19_app_slash_jobs_dot_py, startloc_2_11_endloc_2_23_app_slash_jobs_dot_py).
+kb_call_1st_party_func_defined_in_file(startloc_2_5_endloc_2_24_app_slash_jobs_dot_py, queue, 'app/jobs.py').
+kb_arg_i_for_call(startloc_2_11_endloc_2_23_app_slash_jobs_dot_py, 0, startloc_2_5_endloc_2_24_app_slash_jobs_dot_py).
+kb_call_1st_party_func_defined_in_file(startloc_5_5_endloc_5_14_app_slash_jobs_dot_py, plan, 'app/jobs.py').
+kb_arg_i_for_call(startloc_4_11_endloc_4_12_app_slash_jobs_dot_py, 0, startloc_5_5_endloc_5_14_app_slash_jobs_dot_py).
+kb_call_1st_party_func_defined_in_file(startloc_8_5_endloc_8_13_app_slash_jobs_dot_py, run, 'app/jobs.py').
+kb_arg_i_for_call(startloc_7_10_endloc_7_11_app_slash_jobs_dot_py, 0, startloc_8_5_endloc_8_13_app_slash_jobs_dot_py).
+kb_dataflow_edge(startloc_10_9_endloc_10_10_app_slash_jobs_dot_py, startloc_11_21_endloc_11_22_app_slash_jobs_dot_py).
+
+% request -> request.name -> queue n -> plan n -> run n -> subprocess.call( n ) : three calls crossed
+must(dataflow_inter_path(startloc_1_12_endloc_1_19_app_slash_jobs_dot_py, startloc_11_21_endloc_11_22_app_slash_jobs_dot_py,
+     [(startloc_1_12_endloc_1_19_app_slash_jobs_dot_py, startloc_2_11_endloc_2_23_app_slash_jobs_dot_py),
+      (startloc_2_11_endloc_2_23_app_slash_jobs_dot_py, startloc_4_11_endloc_4_12_app_slash_jobs_dot_py),
+      (startloc_4_11_endloc_4_12_app_slash_jobs_dot_py, startloc_7_10_endloc_7_11_app_slash_jobs_dot_py),
+      (startloc_7_10_endloc_7_11_app_slash_jobs_dot_py, startloc_10_9_endloc_10_10_app_slash_jobs_dot_py),
+      (startloc_10_9_endloc_10_10_app_slash_jobs_dot_py, startloc_11_21_endloc_11_22_app_slash_jobs_dot_py)])).
+% directed : the sink does not reach back to the request
+must_not(dataflow_inter_path(startloc_11_21_endloc_11_22_app_slash_jobs_dot_py, startloc_1_12_endloc_1_19_app_slash_jobs_dot_py, _)).

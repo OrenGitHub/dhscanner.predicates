@@ -64,11 +64,13 @@ sinks_arbitrary_file_read(Call) :- sinks_arbitrary_file_read_java(Call).
 sinks_arbitrary_file_read(Call) :- sinks_arbitrary_file_read_python(Call).
 sinks_arbitrary_file_read(Call) :- sinks_arbitrary_file_read_csharp(Call).
 sinks_arbitrary_file_read(Call) :- sinks_arbitrary_file_read_php(Call).
+sinks_arbitrary_file_read(Call) :- sinks_arbitrary_file_read_golang(Call).
 
 sinks_arbitrary_file_write(Arg) :- sinks_arbitrary_file_write_nodejs(Arg).
 sinks_arbitrary_file_write(Arg) :- sinks_arbitrary_file_write_java(Arg).
 sinks_arbitrary_file_write(Arg) :- sinks_arbitrary_file_write_python(Arg).
 sinks_arbitrary_file_write(Arg) :- sinks_arbitrary_file_write_csharp(Arg).
+sinks_arbitrary_file_write(Arg) :- sinks_arbitrary_file_write_golang(Arg).
 
 sinks_arbitrary_file_deletion(Call) :- sinks_arbitrary_file_deletion_golang(Call).
 sinks_arbitrary_file_deletion(Call) :- sinks_arbitrary_file_deletion_java(Call).

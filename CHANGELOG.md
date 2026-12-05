@@ -3,6 +3,28 @@
 Semver, see [CONTRIBUTING.md](CONTRIBUTING.md#versioning). Every release
 records the kbgen version whose `kb_*` facts it targets ( `tests/kb_schema.pl` ).
 
+## v7.0.0
+
+Targets: dhscanner-kbgen 2.12.0 ( new facts
+`kb_call_method_of_1st_party_dir_name/4`, `kb_class_defined_in_dir/2` ).
+Full effect needs parsers >= 1.1.77 ( go interfaces as classes, struct field
+types ) and codegen >= 1.0.54 ( go methods hosted by their declared class,
+field reads typed by data members ).
+
+- `callgraph/golang/dispatch.pl` ( new ): a go method call on a 1st party
+  type goes to the struct's method, or, on an interface, to the method of each
+  implementor : a type with a method of each of the interface's names ( go has
+  no `implements` ). An interface is a class whose methods have no body and no
+  params. Wired into the callgraph and `dataflow_inter_callee/2`.
+- `sinks/files/golang/native.pl`: file reads ( `os.Open`, `os.OpenFile`,
+  `os.ReadFile` ) and writes ( the path of `os.WriteFile`, `os.Create` ).
+- `dataflow/api.pl`: `dataflow_inter_path/3` crosses any number of calls : a
+  breadth first walk over intra edges and call crossings, each node once, the
+  shortest path. It replaces the 1 or 2 calls search
+  ( `dataflow_inter_path_1_hop/3`, `dataflow_inter_path_2_hops/3` are gone ).
+  Measured on every endpoint of two large kbs : at most ~7.7k nodes reached
+  per source, 0.39 s at worst.
+
 ## v6.0.0
 
 Targets: dhscanner-kbgen 2.11.0 ( new fact

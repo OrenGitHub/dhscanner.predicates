@@ -49,62 +49,65 @@ dataflow_edge_lambda_return(Returned, Lambda) :-
 % -----------------------------------------------------------------------------
 % dataflow_inter_path( U, V, Path )
 %
-% U reaches V across one call, else across two ( `U` and `V` bound ), the
-% shortest first, as the template prefers an intra path :
+% U reaches V across any number of calls ( `U` and `V` bound ), the shortest
+% path by edges :
 %
 %     def post( self, request ):                   U = request
 %         items = request.POST['items']
-%         return export( key, items )              hop 1 : items -> export( _, items )
+%         return export( key, items )              call 1 : items -> export( _, items )
 %     def export( key, items ):
-%         return Response( render( items ) )       hop 2 : items passed as is -> render( items )
+%         return Response( render( items ) )       call 2 : items passed as is -> render( items )
 %     def render( items ):
 %         for item in items:
 %             requests.get( item['href'] )         V
 %
-% Every step walks forward from the bound side : every node within 10 intra
-% edges of U ( U itself included : a source passed on as is,
-% `RedirectToReturnUrl( returnUrl )` ), a call crossing from one of them
-% ( `dataflow_inter_step/2` ), again from there, and V within 10 intra edges
-% of the last crossing. No search over every inter edge of the kb : that one
-% ( `dataflow_inter_edge/2` first ) ran past the queryengine timeout on a
-% large kb whenever no 1 hop path existed. Every reach is breadth first, each
-% node once with its shortest path.
+% A breadth first walk forward from U over intra edges ( `dataflow_edge/2` )
+% and call crossings ( `dataflow_inter_step/2` ) alike, each node once, until
+% V is reached or nothing new is : linear in what U reaches. No bound on the
+% number of calls : everything one source reaches is a few thousand nodes on
+% a large kb ( ~7.7k at most per endpoint on two large kbs, 0.39 s
+% at worst ), and a real flow often crosses more than two calls ( handler ->
+% service -> helper -> storage -> library ). No search over every inter edge
+% of the kb, from the edges' side.
+
+:- use_module(library(rbtrees)).
 
 dataflow_inter_path(U, V, Path) :-
-    dataflow_inter_path_1_hop(U, V, Path),
-    !.
-dataflow_inter_path(U, V, Path) :-
-    dataflow_inter_path_2_hops(U, V, Path),
-    !.
-
-dataflow_inter_path_1_hop(U, V, Path) :-
-    dataflow_reach(U, 10, Reached1),
-    member(From1-Rev1, Reached1),
-    dataflow_inter_step(From1, To1),
-    To1 \== U,
-    dataflow_reach(To1, 10, Reached2),
-    memberchk(V-Rev2, Reached2),
-    reverse(Rev1, Caller),
-    reverse(Rev2, Callee),
-    append([Caller, [(From1, To1)], Callee], Path),
+    rb_new(Visited0),
+    rb_insert(Visited0, U, root, Visited1),
+    dataflow_inter_walk([U], V, Visited1, Visited),
+    rb_lookup(V, _, Visited),
+    dataflow_inter_back(V, Visited, [], Path),
     !.
 
-dataflow_inter_path_2_hops(U, V, Path) :-
-    dataflow_reach(U, 10, Reached1),
-    member(From1-Rev1, Reached1),
-    dataflow_inter_step(From1, To1),
-    To1 \== U,
-    dataflow_reach(To1, 10, Reached2),
-    member(From2-Rev2, Reached2),
-    dataflow_inter_step(From2, To2),
-    \+ memberchk(To2, [U, To1]),
-    dataflow_reach(To2, 10, Reached3),
-    memberchk(V-Rev3, Reached3),
-    reverse(Rev1, Caller),
-    reverse(Rev2, Middle),
-    reverse(Rev3, Callee),
-    append([Caller, [(From1, To1)], Middle, [(From2, To2)], Callee], Path),
-    !.
+% Visited : node -> the node it was first reached from ( root for U )
+dataflow_inter_walk([], _, Visited, Visited) :- !.
+dataflow_inter_walk(_, V, Visited, Visited) :- rb_lookup(V, _, Visited), !.
+dataflow_inter_walk(Frontier, V, Visited0, Visited) :-
+    foldl(dataflow_inter_expand, Frontier, Visited0-[], Visited1-Next0),
+    reverse(Next0, Next),
+    dataflow_inter_walk(Next, V, Visited1, Visited).
+
+dataflow_inter_expand(A, Visited0-Next0, Visited-Next) :-
+    findall(B, dataflow_inter_any_step(A, B), Bs),
+    foldl(dataflow_inter_visit(A), Bs, Visited0-Next0, Visited-Next).
+
+dataflow_inter_visit(A, B, Visited0-Next0, Visited-Next) :-
+    (   rb_lookup(B, _, Visited0)
+    ->  Visited = Visited0, Next = Next0
+    ;   rb_insert(Visited0, B, A, Visited), Next = [B|Next0]
+    ).
+
+dataflow_inter_any_step(A, B) :- dataflow_edge(A, B).
+dataflow_inter_any_step(A, B) :- dataflow_inter_step(A, B).
+
+% the edges from U to V, read back through who reached whom
+dataflow_inter_back(V, Visited, Acc, Path) :-
+    rb_lookup(V, From, Visited),
+    (   From == root
+    ->  Path = Acc
+    ;   dataflow_inter_back(From, Visited, [(From, V)|Acc], Path)
+    ).
 
 % one call crossing from a bound node : an arg into its param, or a value a
 % 1st party method returns into the calls of that method ( `dataflow_inter_edge/2`,
