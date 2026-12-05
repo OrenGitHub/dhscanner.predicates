@@ -6,6 +6,7 @@
 :- [ 'predicates/endpoints/nodejs/express' ].
 :- [ 'predicates/endpoints/nodejs/koa' ].
 :- [ 'predicates/endpoints/golang/echo' ].
+:- [ 'predicates/endpoints/golang/router' ].
 :- [ 'predicates/endpoints/java/spring' ].
 :- [ 'predicates/endpoints/java/servlet' ].
 :- [ 'predicates/endpoints/ruby/rails' ].
@@ -42,6 +43,7 @@ endpoints_user_input(UserInput) :- endpoints_user_input_nextjs(UserInput).
 endpoints_user_input(UserInput) :- endpoints_user_input_express(UserInput).
 endpoints_user_input(UserInput) :- endpoints_user_input_koa(UserInput).
 endpoints_user_input(UserInput) :- endpoints_user_input_echo(UserInput).
+endpoints_user_input(UserInput) :- endpoints_user_input_golang(UserInput).
 endpoints_user_input(UserInput) :- endpoints_user_input_spring(UserInput).
 endpoints_user_input(UserInput) :- endpoints_user_input_servlet(UserInput).
 endpoints_user_input(UserInput) :- endpoints_user_input_rails(UserInput).
@@ -65,6 +67,7 @@ endpoints_http(Handler, Verb, Request, Url) :- endpoints_http_django(Handler, Ve
 endpoints_http(Handler, Verb, Request, Url) :- endpoints_http_rails(Handler, Verb, Request, Url).
 endpoints_http(Handler, Verb, Mapping, Url) :- endpoints_http_aspnet(Handler, Verb, Url, Mapping).
 endpoints_http(Handler, Verb, Route, Url) :- endpoints_http_laravel(Handler, Verb, Url, Route).
+endpoints_http(Handler, Verb, Ctx, Url) :- endpoints_http_golang(Handler, Verb, Ctx, Url).
 endpoints_http(Handler, unknown, Request, '{?}') :-
     endpoints_http_servlet(Handler, Request),
     \+ endpoints_http_known_verb(Handler).

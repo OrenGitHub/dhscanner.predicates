@@ -26,6 +26,25 @@ dataflow_bounded_intra_path(A, C, N, Visited, [(A, B)|Path]) :-
 dataflow_edge(A, B) :- kb_dataflow_edge(A, B).
 dataflow_edge(A, B) :- dataflow_edge_blade(A, B).
 dataflow_edge(A, B) :- dataflow_edge_php_globals(A, B).
+dataflow_edge(A, B) :- dataflow_edge_lambda_return(A, B).
+
+% a value a lambda returns flows to the lambda value itself, so a call through
+% a variable holding the lambda gets it ( the kb's callee -> call result edge ) :
+%
+%     get := func( f func( io.Reader ) T ) T {   Lambda
+%         r := open( key )
+%         return f( r )                          Returned
+%     }
+%     p := get( parse )                          Lambda -> get -> the call's result
+%
+% Context insensitive, as `dataflow_inter_edge_from_return_to_call/2` : every
+% call of the variable gets every value the lambda returns. A lambda is a
+% callable that is itself a value ( it flows somewhere ), a named function is not.
+:- dynamic kb_callable_returns_value/2.
+
+dataflow_edge_lambda_return(Returned, Lambda) :-
+    kb_callable_returns_value(Lambda, Returned),
+    once(kb_dataflow_edge(Lambda, _)).
 
 % -----------------------------------------------------------------------------
 % dataflow_inter_path( U, V, Path )
@@ -97,7 +116,28 @@ dataflow_inter_step(From, To) :- dataflow_return_to_call(From, To).
 dataflow_arg_to_param(Arg, Param) :-
     kb_arg_i_for_call(Arg, Index, Call),
     dataflow_inter_callee(Call, Callee),
-    kb_param_i_of_callable(Param, Index, Callee).
+    dataflow_param_index(Callee, Index, ParamIndex),
+    kb_param_i_of_callable(Param, ParamIndex, Callee).
+
+% the param index arg `Index` binds : the same one, but one further for a
+% method whose receiver is an explicit param 0 named `self` while the call's
+% args leave it out. A python method :
+%
+%     self._send( None, options, {} )            options = arg 1
+%     def _send( self, plugin, options, body ):  options = param 2
+%
+% and a go method, whose receiver the parser names `self` :
+%
+%     s.Put( key, nil )                          key = arg 0
+%     func ( s *Store ) Put( key, body ) { .. }  key = param 1
+%
+% A `@staticmethod` ( or a go func ) has no `self` param, so its args map as is.
+dataflow_param_index(Callee, Index, ParamIndex) :-
+    kb_param_i_of_callable(Self, 0, Callee),
+    kb_param_has_name(Self, self),
+    !,
+    ParamIndex is Index + 1.
+dataflow_param_index(_, Index, Index).
 
 % the calls a returned value flows into, the value bound : the calls named
 % after its method ( `X.new` for `initialize`, as `callgraph_class_method_callee/2` )
@@ -218,4 +258,5 @@ dataflow_inter_edge_from_arg_to_param(Arg, Param) :-
 dataflow_inter_edge_from_arg_to_param(Arg, Param) :-
     callgraph_class_method_callee(Call, Method),
     kb_arg_i_for_call(Arg, Index, Call),
-    kb_param_i_of_callable(Param, Index, Method).
+    dataflow_param_index(Method, Index, ParamIndex),
+    kb_param_i_of_callable(Param, ParamIndex, Method).

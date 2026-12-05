@@ -383,3 +383,110 @@ must(dataflow_arg_to_param(startloc_6_16_endloc_6_20_src_slash_controllers_slash
 must_not(dataflow_inter_callee(startloc_7_3_endloc_7_24_src_slash_controllers_slash_order_dot_ts, _)).
 % lib( 'x' ).place( item ) : not a 1st party locator
 must_not(dataflow_inter_callee(startloc_8_3_endloc_8_26_src_slash_controllers_slash_order_dot_ts, _)).
+
+% -----------------------------------------------------------------------------
+% a python method hop : the receiver is an explicit param 0 named self, the
+% call's args leave it out ( app/hops.py )
+%
+%     class Hop:                                         :1
+%         def _send( self, plugin, options, body ):      :2
+%             requests.get( options['url'] )
+%         @staticmethod
+%         def _plain( plugin, options ):                 :5
+%             requests.get( options['url'] )
+%         def post( self, request ):
+%             options = request.data
+%             self._send( None, options, {} )            :9  , options = arg 1
+%             self._plain( None, options )               :10 , options = arg 1
+kb_method_of_class(startloc_2_5_endloc_3_37_app_slash_hops_dot_py, startloc_1_1_endloc_10_35_app_slash_hops_dot_py).
+kb_method_has_name(startloc_2_5_endloc_3_37_app_slash_hops_dot_py, '_send').
+kb_param_i_of_callable(startloc_2_15_endloc_2_19_app_slash_hops_dot_py, 0, startloc_2_5_endloc_3_37_app_slash_hops_dot_py).
+kb_param_i_of_callable(startloc_2_21_endloc_2_27_app_slash_hops_dot_py, 1, startloc_2_5_endloc_3_37_app_slash_hops_dot_py).
+kb_param_i_of_callable(startloc_2_29_endloc_2_36_app_slash_hops_dot_py, 2, startloc_2_5_endloc_3_37_app_slash_hops_dot_py).
+kb_param_i_of_callable(startloc_2_38_endloc_2_42_app_slash_hops_dot_py, 3, startloc_2_5_endloc_3_37_app_slash_hops_dot_py).
+kb_param_has_name(startloc_2_15_endloc_2_19_app_slash_hops_dot_py, self).
+kb_param_has_name(startloc_2_21_endloc_2_27_app_slash_hops_dot_py, plugin).
+kb_param_has_name(startloc_2_29_endloc_2_36_app_slash_hops_dot_py, options).
+kb_param_has_name(startloc_2_38_endloc_2_42_app_slash_hops_dot_py, body).
+kb_method_of_class(startloc_4_5_endloc_6_37_app_slash_hops_dot_py, startloc_1_1_endloc_10_35_app_slash_hops_dot_py).
+kb_method_has_name(startloc_4_5_endloc_6_37_app_slash_hops_dot_py, '_plain').
+kb_param_i_of_callable(startloc_5_17_endloc_5_23_app_slash_hops_dot_py, 0, startloc_4_5_endloc_6_37_app_slash_hops_dot_py).
+kb_param_i_of_callable(startloc_5_25_endloc_5_32_app_slash_hops_dot_py, 1, startloc_4_5_endloc_6_37_app_slash_hops_dot_py).
+kb_param_has_name(startloc_5_17_endloc_5_23_app_slash_hops_dot_py, plugin).
+kb_param_has_name(startloc_5_25_endloc_5_32_app_slash_hops_dot_py, options).
+kb_call_method_of_class(startloc_9_9_endloc_9_38_app_slash_hops_dot_py, '_send', startloc_1_1_endloc_10_35_app_slash_hops_dot_py).
+kb_arg_i_for_call(startloc_9_20_endloc_9_24_app_slash_hops_dot_py, 0, startloc_9_9_endloc_9_38_app_slash_hops_dot_py).
+kb_arg_i_for_call(startloc_9_26_endloc_9_33_app_slash_hops_dot_py, 1, startloc_9_9_endloc_9_38_app_slash_hops_dot_py).
+kb_arg_i_for_call(startloc_9_35_endloc_9_37_app_slash_hops_dot_py, 2, startloc_9_9_endloc_9_38_app_slash_hops_dot_py).
+kb_call_method_of_class(startloc_10_9_endloc_10_35_app_slash_hops_dot_py, '_plain', startloc_1_1_endloc_10_35_app_slash_hops_dot_py).
+kb_arg_i_for_call(startloc_10_21_endloc_10_25_app_slash_hops_dot_py, 0, startloc_10_9_endloc_10_35_app_slash_hops_dot_py).
+kb_arg_i_for_call(startloc_10_27_endloc_10_34_app_slash_hops_dot_py, 1, startloc_10_9_endloc_10_35_app_slash_hops_dot_py).
+
+% self._send( None, options, {} ) : options into options ( param 2 ), not plugin ( param 1 )
+must(dataflow_arg_to_param(startloc_9_26_endloc_9_33_app_slash_hops_dot_py, startloc_2_29_endloc_2_36_app_slash_hops_dot_py)).
+must_not(dataflow_arg_to_param(startloc_9_26_endloc_9_33_app_slash_hops_dot_py, startloc_2_21_endloc_2_27_app_slash_hops_dot_py)).
+must(dataflow_inter_edge_from_arg_to_param(startloc_9_26_endloc_9_33_app_slash_hops_dot_py, startloc_2_29_endloc_2_36_app_slash_hops_dot_py)).
+must_not(dataflow_inter_edge_from_arg_to_param(startloc_9_26_endloc_9_33_app_slash_hops_dot_py, startloc_2_21_endloc_2_27_app_slash_hops_dot_py)).
+% None ( arg 0 ) into plugin ( param 1 ), never into self
+must(dataflow_arg_to_param(startloc_9_20_endloc_9_24_app_slash_hops_dot_py, startloc_2_21_endloc_2_27_app_slash_hops_dot_py)).
+must_not(dataflow_arg_to_param(_, startloc_2_15_endloc_2_19_app_slash_hops_dot_py)).
+% a @staticmethod, no self param : args map as is
+must(dataflow_arg_to_param(startloc_10_27_endloc_10_34_app_slash_hops_dot_py, startloc_5_25_endloc_5_32_app_slash_hops_dot_py)).
+must_not(dataflow_arg_to_param(startloc_10_27_endloc_10_34_app_slash_hops_dot_py, startloc_5_17_endloc_5_23_app_slash_hops_dot_py)).
+
+% -----------------------------------------------------------------------------
+% a lambda's returned value reaches the calls of the variable holding it,
+% store/read.go
+%
+%     get := func( f func( io.Reader ) Key ) Key {   lambda ( :3 )
+%         r := open( name )                          ( :4 )
+%         return f( r )                              returned ( :5 )
+%     }
+%     k := get( parse )                              ( :7 )
+%     load( k )                                      ( :8 )
+
+kb_callable_returns_value(startloc_3_9_endloc_3_13_store_slash_read_dot_go, startloc_5_10_endloc_5_14_store_slash_read_dot_go).
+% get := func ..                       ( lambda -> get )
+kb_dataflow_edge(startloc_3_9_endloc_3_13_store_slash_read_dot_go, startloc_3_2_endloc_3_5_store_slash_read_dot_go).
+% r := open( name ) ; f( r )           ( r -> returned )
+kb_dataflow_edge(startloc_4_3_endloc_4_4_store_slash_read_dot_go, startloc_5_10_endloc_5_14_store_slash_read_dot_go).
+% get( parse )                         ( callee get -> call -> k )
+kb_dataflow_edge(startloc_3_2_endloc_3_5_store_slash_read_dot_go, startloc_7_7_endloc_7_17_store_slash_read_dot_go).
+kb_dataflow_edge(startloc_7_7_endloc_7_17_store_slash_read_dot_go, startloc_7_2_endloc_7_3_store_slash_read_dot_go).
+% load( k )
+kb_dataflow_edge(startloc_7_2_endloc_7_3_store_slash_read_dot_go, startloc_8_7_endloc_8_8_store_slash_read_dot_go).
+% a named function returns too, but is no value : func helper() { return r }
+kb_callable_returns_value(startloc_10_6_endloc_10_12_store_slash_read_dot_go, startloc_11_9_endloc_11_10_store_slash_read_dot_go).
+
+must(dataflow_edge(startloc_5_10_endloc_5_14_store_slash_read_dot_go, startloc_3_9_endloc_3_13_store_slash_read_dot_go)).
+must(dataflow_intra_path(startloc_4_3_endloc_4_4_store_slash_read_dot_go, startloc_8_7_endloc_8_8_store_slash_read_dot_go, _)).
+must_not(dataflow_edge(startloc_11_9_endloc_11_10_store_slash_read_dot_go, startloc_10_6_endloc_10_12_store_slash_read_dot_go)).
+
+% -----------------------------------------------------------------------------
+% a go method hop : the parser names the receiver `self`, param 0, the call's
+% args leave it out, as a python method ( store/put.go )
+%
+%     type Store struct{}                                 :1
+%     func ( s *Store ) Put( key string, body []byte ) {  :2 , key = param 1
+%         os.WriteFile( key, body, 0o600 )
+%     }
+%     func ( s *Store ) Save( r *http.Request ) {
+%         key := r.FormValue( "key" )
+%         s.Put( key, nil )                               :7 , key = arg 0
+%     }
+kb_method_of_class(startloc_2_1_endloc_4_2_store_slash_put_dot_go, startloc_1_6_endloc_1_21_store_slash_put_dot_go).
+kb_method_has_name(startloc_2_1_endloc_4_2_store_slash_put_dot_go, 'Put').
+kb_param_i_of_callable(startloc_2_8_endloc_2_9_store_slash_put_dot_go, 0, startloc_2_1_endloc_4_2_store_slash_put_dot_go).
+kb_param_i_of_callable(startloc_2_24_endloc_2_27_store_slash_put_dot_go, 1, startloc_2_1_endloc_4_2_store_slash_put_dot_go).
+kb_param_i_of_callable(startloc_2_36_endloc_2_40_store_slash_put_dot_go, 2, startloc_2_1_endloc_4_2_store_slash_put_dot_go).
+kb_param_has_name(startloc_2_8_endloc_2_9_store_slash_put_dot_go, self).
+kb_param_has_name(startloc_2_24_endloc_2_27_store_slash_put_dot_go, key).
+kb_param_has_name(startloc_2_36_endloc_2_40_store_slash_put_dot_go, body).
+kb_call_method_of_class(startloc_7_2_endloc_7_19_store_slash_put_dot_go, 'Put', startloc_1_6_endloc_1_21_store_slash_put_dot_go).
+kb_arg_i_for_call(startloc_7_9_endloc_7_12_store_slash_put_dot_go, 0, startloc_7_2_endloc_7_19_store_slash_put_dot_go).
+kb_arg_i_for_call(startloc_7_14_endloc_7_17_store_slash_put_dot_go, 1, startloc_7_2_endloc_7_19_store_slash_put_dot_go).
+
+% s.Put( key, nil ) : key into key ( param 1 ), nil into body ( param 2 ), nothing into self
+must(dataflow_arg_to_param(startloc_7_9_endloc_7_12_store_slash_put_dot_go, startloc_2_24_endloc_2_27_store_slash_put_dot_go)).
+must(dataflow_arg_to_param(startloc_7_14_endloc_7_17_store_slash_put_dot_go, startloc_2_36_endloc_2_40_store_slash_put_dot_go)).
+must_not(dataflow_arg_to_param(_, startloc_2_8_endloc_2_9_store_slash_put_dot_go)).

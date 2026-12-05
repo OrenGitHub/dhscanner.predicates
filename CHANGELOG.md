@@ -3,6 +3,26 @@
 Semver, see [CONTRIBUTING.md](CONTRIBUTING.md#versioning). Every release
 records the kbgen version whose `kb_*` facts it targets ( `tests/kb_schema.pl` ).
 
+## v6.0.0
+
+Targets: dhscanner-kbgen 2.11.0 ( new fact
+`kb_field_read_of_1st_party_dir_name/3` ). Full effect needs parsers
+>= 1.1.76 ( go receivers named `self`, go generics ) and codegen >= 1.0.52.
+
+- `endpoints/golang/router.pl` ( new ): chi / gin style go routers. A route
+  is a verb method called on a router ( `r.Get( path, .., handler )` ), the
+  path first, the handler last : a function of a 1st party package passed by
+  name, or a lambda. The url joins the paths of the enclosing
+  `Group( path, func() { .. } )` calls. The handler's param 0 is user input
+  ( `endpoints_user_input_golang/1` ).
+- `dataflow/api.pl`: arg *i* of a call to a method whose param 0 is `self`
+  binds param *i + 1* ( `dataflow_param_index/3` ) : a python method, and a
+  go method, whose receiver the parser names `self`. A `@staticmethod` or a
+  plain function maps as is.
+- `dataflow/api.pl`: a value a lambda returns flows to the lambda value
+  ( `dataflow_edge_lambda_return/2` ), so a call through a variable holding
+  the lambda gets it.
+
 ## v5.3.0
 
 Targets: dhscanner-kbgen 2.10.0 ( no new facts ). Full effect needs parsers
