@@ -1,7 +1,7 @@
 % -----------------------------------------------------------------------------
 % kb_* fact vocabulary this release of dhscanner.predicates targets.
 %
-% Target : dhscanner-kbgen 2.11.0 ( Hackage ). Every fact kbgen emits is listed
+% Target : dhscanner-kbgen 2.12.0 ( Hackage ). Every fact kbgen emits is listed
 % here, with its arity, as `dynamic` + `discontiguous`, so that :
 %
 %   - a fixture kb only has to state the facts it cares about ; a catalog
@@ -16,7 +16,7 @@
 % src/Kbgen.hs ), and record the new kbgen version here and in CHANGELOG.md.
 % -----------------------------------------------------------------------------
 
-kb_schema_kbgen_version('2.11.0').
+kb_schema_kbgen_version('2.12.0').
 
 kb_schema_fact(kb_arg_i_for_call/3).
 kb_schema_fact(kb_assign_value_to_toplevel_varname/4).
@@ -24,6 +24,7 @@ kb_schema_fact(kb_call_1st_party_func_defined_in_dir/3).
 kb_schema_fact(kb_call_1st_party_func_defined_in_file/3).
 kb_schema_fact(kb_call_guarded_by_cond_in_else_part/3).
 kb_schema_fact(kb_call_guarded_by_cond_in_then_part/3).
+kb_schema_fact(kb_call_method_of_1st_party_dir_name/4).
 kb_schema_fact(kb_call_method_of_1st_party_imported_name/4).
 kb_schema_fact(kb_call_method_of_class/3).
 kb_schema_fact(kb_call_method_of_return_value/3).
@@ -36,6 +37,7 @@ kb_schema_fact(kb_callable_source_body_length/2).
 kb_schema_fact(kb_called_from/2).
 kb_schema_fact(kb_called_from_script/2).
 kb_schema_fact(kb_class_def/3).
+kb_schema_fact(kb_class_defined_in_dir/2).
 kb_schema_fact(kb_class_has_1st_party_super/3).
 kb_schema_fact(kb_class_has_3rd_party_super/3).
 kb_schema_fact(kb_class_has_annotation/2).

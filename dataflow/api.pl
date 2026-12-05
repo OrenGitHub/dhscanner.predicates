@@ -202,6 +202,14 @@ dataflow_inter_callee(Call, Method) :-
     callgraph_java_dispatch_class(Class, Dispatched),
     callgraph_java_lookup(Dispatched, Name, Method).
 
+% a go method call on a 1st party type, the call bound : the method of a
+% struct, or of each implementor of an interface ( `callgraph/golang/dispatch.pl` ) :
+%
+%     s.sender.Send( to )                        Call, field typed notify.Sender ( an interface )
+%     func ( s *smtpSender ) Send( to string )   Method ( an implementor's )
+dataflow_inter_callee(Call, Method) :-
+    callgraph_golang_callee(Call, Method).
+
 % a method called on what a 1st party call returns, the call bound : a
 % service locator, whose returned object no static lookup can see,
 %
