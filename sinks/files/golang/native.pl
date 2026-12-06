@@ -17,9 +17,9 @@ sinks_arbitrary_file_read_golang(Call) :-
     golang_file_read_fqn(Fqn).
 
 sinks_arbitrary_file_write_golang(Arg) :-
+    kb_arg_i_for_call(Arg, I, Call),
     kb_call_resolved(Call, Fqn),
-    golang_file_write_fqn(Fqn, I),
-    kb_arg_i_for_call(Arg, I, Call).
+    golang_file_write_fqn(Fqn, I).
 
 sinks_arbitrary_file_deletion_golang(Call) :-
     kb_call_resolved(Call, 'os.Remove').

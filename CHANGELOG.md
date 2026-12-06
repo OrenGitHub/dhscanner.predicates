@@ -3,6 +3,15 @@
 Semver, see [CONTRIBUTING.md](CONTRIBUTING.md#versioning). Every release
 records the kbgen version whose `kb_*` facts it targets ( `tests/kb_schema.pl` ).
 
+## v7.0.2
+
+Targets: dhscanner-kbgen 2.12.0 ( unchanged ).
+
+- `sinks/files/golang/native.pl`, `sinks/files/python/native.pl`: the file
+  write sinks bind the arg first. With the arg bound ( reachable sinks
+  classify each reached call's args ) they walked every resolved call of the
+  kb per arg : ~60 s per reachable sinks query on a large kb, ~2 s now.
+
 ## v7.0.1
 
 Targets: dhscanner-kbgen 2.12.0 ( unchanged ).

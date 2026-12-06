@@ -32,9 +32,9 @@ sinks_arbitrary_file_read_python(Call) :-
     python_file_read_fqn(Fqn).
 
 sinks_arbitrary_file_write_python(Arg) :-
+    kb_arg_i_for_call(Arg, I, Call),
     kb_call_resolved(Call, Fqn),
-    python_file_write_fqn(Fqn, I),
-    kb_arg_i_for_call(Arg, I, Call).
+    python_file_write_fqn(Fqn, I).
 
 sinks_arbitrary_file_deletion_python(Call) :-
     kb_call_resolved(Call, Fqn),
