@@ -17,6 +17,7 @@
 :- [ 'predicates/sinks/open_redirects/ruby/rails' ].
 :- [ 'predicates/sinks/db/php/yii' ].
 :- [ 'predicates/sinks/db/golang/gorm' ].
+:- [ 'predicates/sinks/db/golang/xorm' ].
 :- [ 'predicates/sinks/db/nodejs/prisma' ].
 :- [ 'predicates/sinks/db/java/jpa' ].
 :- [ 'predicates/sinks/db/python/django' ].
@@ -40,6 +41,9 @@ sinks_sqli(Call) :- sinks_sqli_ruby_mini_sql(Call).
 sinks_sqli(Call) :- sinks_sqli_csharp(Call).
 
 sinks_db_write(Call) :- sinks_db_write_php_eloquent(Call).
+
+% sinks_db_read( Call ) : `Call` reads rows from the database
+sinks_db_read(Call) :- sinks_db_read_golang_xorm(Call).
 
 % sinks_db_write_column( Call, Model, Column, Value ) : `Call` writes `Value`
 % to the `Column` of the 1st party `Model` ( the location of its class def )

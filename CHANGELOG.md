@@ -3,6 +3,23 @@
 Semver, see [CONTRIBUTING.md](CONTRIBUTING.md#versioning). Every release
 records the kbgen version whose `kb_*` facts it targets ( `tests/kb_schema.pl` ).
 
+## v7.1.0
+
+Targets: dhscanner-kbgen 2.12.0 ( unchanged ).
+
+- `sinks/db/golang/xorm.pl` ( new ): xorm reads of rows, `Get` / `Find` /
+  `FindAndCount` / `Exist` / `Iterate` / `Rows` on the engine or a session,
+  directly or after query builders ( `ID` / `Where` / `And` / .. ).
+- `sinks/api.pl`: `sinks_db_read/1` ( new host call ), a database read. Its
+  key from user input is a missing authorization candidate ( queryengine's
+  `DBRead` sink kind, dhscanner-kbapi >= 3.2.0 ).
+- `callgraph/golang/dispatch.pl`: a method called on what a function of a
+  1st party package returns ( `store.Of( c ).Find( id )` ) goes to the types
+  of that package with that method name ; a type whose methods sit in several
+  files of its package ( one kb class per file ) is one type, for its methods
+  and for `implements`. `implements` looks methods up by name first and is
+  tabled ( once per interface ).
+
 ## v7.0.2
 
 Targets: dhscanner-kbgen 2.12.0 ( unchanged ).

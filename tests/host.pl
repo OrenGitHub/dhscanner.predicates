@@ -33,6 +33,7 @@ host_calls(sinks_arbitrary_file_read/1).
 host_calls(sinks_arbitrary_file_write/1).
 host_calls(sinks_db_read_column/3).
 host_calls(sinks_db_write/1).
+host_calls(sinks_db_read/1).
 host_calls(sinks_db_write_column/4).
 host_calls(sinks_http_request/1).
 host_calls(sinks_open_redirect/1).
