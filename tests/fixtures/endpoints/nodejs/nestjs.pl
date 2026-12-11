@@ -1,0 +1,80 @@
+% fixture : endpoints/nodejs/nestjs.pl
+%
+% src/modules/shapes/controller.ts ( kb facts as kbgen 2.13.0 emits them )
+%
+% import { Controller, Post, Get, Body, Query } from '@nestjs/common';
+% import { CurrentUser } from '../../decorators/current-user';
+%
+% @Controller({ path: 'shapes', version: '1' })
+% export class ShapesController {
+%   constructor(private readonly shapesService: ShapesService) {}
+%
+%   @Post('/draw')
+%   async draw(@CurrentUser() user, @Body() drawDto: DrawDto) { .. }     <-- post /shapes//draw , drawDto is user input
+%
+%   @Get()
+%   async list(@Query('page') page: string) { .. }                      <-- get /shapes , page is user input
+%
+%   helper(x) { return x; }                                             <-- no route decorator
+% }
+
+kb_arg_i_for_call(startloc_10_29_endloc_10_33_src_slash_modules_slash_shapes_slash_controller_dot_ts, 0, startloc_11_12_endloc_11_50_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+kb_arg_i_for_call(startloc_10_43_endloc_10_50_src_slash_modules_slash_shapes_slash_controller_dot_ts, 1, startloc_11_12_endloc_11_50_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+kb_arg_i_for_call(startloc_15_21_endloc_15_27_src_slash_modules_slash_shapes_slash_controller_dot_ts, 0, startloc_15_15_endloc_15_28_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+kb_arg_i_for_call(startloc_15_29_endloc_15_33_src_slash_modules_slash_shapes_slash_controller_dot_ts, 0, startloc_16_12_endloc_16_41_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+kb_arg_i_for_call(startloc_5_13_endloc_5_45_src_slash_modules_slash_shapes_slash_controller_dot_ts, 0, startloc_5_2_endloc_5_46_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+kb_arg_i_for_call(startloc_5_15_endloc_5_19_src_slash_modules_slash_shapes_slash_controller_dot_ts, 0, startloc_5_15_endloc_5_29_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+kb_arg_i_for_call(startloc_5_15_endloc_5_29_src_slash_modules_slash_shapes_slash_controller_dot_ts, 0, startloc_5_13_endloc_5_45_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+kb_arg_i_for_call(startloc_5_21_endloc_5_29_src_slash_modules_slash_shapes_slash_controller_dot_ts, 1, startloc_5_15_endloc_5_29_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+kb_arg_i_for_call(startloc_5_31_endloc_5_38_src_slash_modules_slash_shapes_slash_controller_dot_ts, 0, startloc_5_31_endloc_5_43_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+kb_arg_i_for_call(startloc_5_31_endloc_5_43_src_slash_modules_slash_shapes_slash_controller_dot_ts, 1, startloc_5_13_endloc_5_45_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+kb_arg_i_for_call(startloc_5_40_endloc_5_43_src_slash_modules_slash_shapes_slash_controller_dot_ts, 1, startloc_5_31_endloc_5_43_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+kb_arg_i_for_call(startloc_9_9_endloc_9_16_src_slash_modules_slash_shapes_slash_controller_dot_ts, 0, startloc_9_4_endloc_9_17_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+kb_call_resolved(startloc_10_15_endloc_10_28_src_slash_modules_slash_shapes_slash_controller_dot_ts, '../../decorators/current-user.CurrentUser').
+kb_call_resolved(startloc_10_36_endloc_10_42_src_slash_modules_slash_shapes_slash_controller_dot_ts, '@nestjs/common.Body').
+kb_call_resolved(startloc_11_12_endloc_11_50_src_slash_modules_slash_shapes_slash_controller_dot_ts, '<1st-party>[src/modules/shapes/service.ts].ShapesService.draw').
+kb_call_resolved(startloc_14_4_endloc_14_9_src_slash_modules_slash_shapes_slash_controller_dot_ts, '@nestjs/common.Get').
+kb_call_resolved(startloc_15_15_endloc_15_28_src_slash_modules_slash_shapes_slash_controller_dot_ts, '@nestjs/common.Query').
+kb_call_resolved(startloc_16_12_endloc_16_41_src_slash_modules_slash_shapes_slash_controller_dot_ts, '<1st-party>[src/modules/shapes/service.ts].ShapesService.list').
+kb_call_resolved(startloc_5_13_endloc_5_45_src_slash_modules_slash_shapes_slash_controller_dot_ts, 'dictify').
+kb_call_resolved(startloc_5_15_endloc_5_29_src_slash_modules_slash_shapes_slash_controller_dot_ts, '<dhscanner-instrumentation>[kv]').
+kb_call_resolved(startloc_5_2_endloc_5_46_src_slash_modules_slash_shapes_slash_controller_dot_ts, '@nestjs/common.Controller').
+kb_call_resolved(startloc_5_31_endloc_5_43_src_slash_modules_slash_shapes_slash_controller_dot_ts, '<dhscanner-instrumentation>[kv]').
+kb_call_resolved(startloc_7_3_endloc_7_64_src_slash_modules_slash_shapes_slash_controller_dot_ts, '<dhscanner-instrumentation>[fallthrough_return_null]').
+kb_call_resolved(startloc_9_4_endloc_9_17_src_slash_modules_slash_shapes_slash_controller_dot_ts, '@nestjs/common.Post').
+kb_callable_has_annotation(startloc_14_3_endloc_17_4_src_slash_modules_slash_shapes_slash_controller_dot_ts, startloc_14_4_endloc_14_9_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+kb_callable_has_annotation(startloc_9_3_endloc_12_4_src_slash_modules_slash_shapes_slash_controller_dot_ts, startloc_9_4_endloc_9_17_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+kb_class_has_annotation(startloc_6_14_endloc_6_30_src_slash_modules_slash_shapes_slash_controller_dot_ts, startloc_5_2_endloc_5_46_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+kb_const_string(startloc_15_21_endloc_15_27_src_slash_modules_slash_shapes_slash_controller_dot_ts, 'page').
+kb_const_string(startloc_5_15_endloc_5_19_src_slash_modules_slash_shapes_slash_controller_dot_ts, 'path').
+kb_const_string(startloc_5_21_endloc_5_29_src_slash_modules_slash_shapes_slash_controller_dot_ts, 'shapes').
+kb_const_string(startloc_5_31_endloc_5_38_src_slash_modules_slash_shapes_slash_controller_dot_ts, 'version').
+kb_const_string(startloc_5_40_endloc_5_43_src_slash_modules_slash_shapes_slash_controller_dot_ts, '1').
+kb_const_string(startloc_9_9_endloc_9_16_src_slash_modules_slash_shapes_slash_controller_dot_ts, '/draw').
+kb_method_of_class(startloc_14_3_endloc_17_4_src_slash_modules_slash_shapes_slash_controller_dot_ts, startloc_6_14_endloc_6_30_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+kb_method_of_class(startloc_19_3_endloc_21_4_src_slash_modules_slash_shapes_slash_controller_dot_ts, startloc_6_14_endloc_6_30_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+kb_method_of_class(startloc_7_3_endloc_7_64_src_slash_modules_slash_shapes_slash_controller_dot_ts, startloc_6_14_endloc_6_30_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+kb_method_of_class(startloc_9_3_endloc_12_4_src_slash_modules_slash_shapes_slash_controller_dot_ts, startloc_6_14_endloc_6_30_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+kb_param_has_annotation(startloc_10_29_endloc_10_33_src_slash_modules_slash_shapes_slash_controller_dot_ts, startloc_10_15_endloc_10_28_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+kb_param_has_annotation(startloc_10_43_endloc_10_50_src_slash_modules_slash_shapes_slash_controller_dot_ts, startloc_10_36_endloc_10_42_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+kb_param_has_annotation(startloc_15_29_endloc_15_33_src_slash_modules_slash_shapes_slash_controller_dot_ts, startloc_15_15_endloc_15_28_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+kb_param_i_of_callable(startloc_10_29_endloc_10_33_src_slash_modules_slash_shapes_slash_controller_dot_ts, 0, startloc_9_3_endloc_12_4_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+kb_param_i_of_callable(startloc_10_43_endloc_10_50_src_slash_modules_slash_shapes_slash_controller_dot_ts, 1, startloc_9_3_endloc_12_4_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+kb_param_i_of_callable(startloc_15_29_endloc_15_33_src_slash_modules_slash_shapes_slash_controller_dot_ts, 0, startloc_14_3_endloc_17_4_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+kb_param_i_of_callable(startloc_19_10_endloc_19_11_src_slash_modules_slash_shapes_slash_controller_dot_ts, 0, startloc_19_3_endloc_21_4_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+kb_param_i_of_callable(startloc_7_32_endloc_7_45_src_slash_modules_slash_shapes_slash_controller_dot_ts, 0, startloc_7_3_endloc_7_64_src_slash_modules_slash_shapes_slash_controller_dot_ts).
+
+must(endpoints_http_nestjs(startloc_9_3_endloc_12_4_src_slash_modules_slash_shapes_slash_controller_dot_ts, post, '/shapes//draw', _)).
+must(endpoints_http_nestjs(startloc_14_3_endloc_17_4_src_slash_modules_slash_shapes_slash_controller_dot_ts, get, '/shapes', _)).
+must(endpoints_user_input_nestjs(startloc_10_43_endloc_10_50_src_slash_modules_slash_shapes_slash_controller_dot_ts)).
+must(endpoints_user_input_nestjs(startloc_15_29_endloc_15_33_src_slash_modules_slash_shapes_slash_controller_dot_ts)).
+% wired into the family apis
+must(endpoints_http(startloc_9_3_endloc_12_4_src_slash_modules_slash_shapes_slash_controller_dot_ts, post, _, '/shapes//draw')).
+must(endpoints_user_input(startloc_10_43_endloc_10_50_src_slash_modules_slash_shapes_slash_controller_dot_ts)).
+
+% an app-defined param decorator ( the session user ) is not user input
+must_not(endpoints_user_input_nestjs(startloc_10_29_endloc_10_33_src_slash_modules_slash_shapes_slash_controller_dot_ts)).
+% a method without a route decorator is no endpoint
+must_not(endpoints_http_nestjs(startloc_19_3_endloc_21_4_src_slash_modules_slash_shapes_slash_controller_dot_ts, _, _, _)).
+% the controller decorator is no route
+must_not(endpoints_http_nestjs(_, _, _, startloc_5_2_endloc_5_46_src_slash_modules_slash_shapes_slash_controller_dot_ts)).

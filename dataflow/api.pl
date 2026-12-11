@@ -2,6 +2,7 @@
 
 :- [ 'predicates/dataflow/php/blade' ].
 :- [ 'predicates/dataflow/php/globals' ].
+:- [ 'predicates/dataflow/nodejs/dispatch' ].
 
 dataflow_intra_path(U, V, Path) :-
     between(1, 10, N),
@@ -111,9 +112,11 @@ dataflow_inter_back(V, Visited, Acc, Path) :-
 
 % one call crossing from a bound node : an arg into its param, or a value a
 % 1st party method returns into the calls of that method ( `dataflow_inter_edge/2`,
-% from the bound side )
+% from the bound side ), or an arg of a call through a dispatch table into a
+% method of the table ( `nodejs/dispatch.pl` )
 dataflow_inter_step(From, To) :- dataflow_arg_to_param(From, To).
 dataflow_inter_step(From, To) :- dataflow_return_to_call(From, To).
+dataflow_inter_step(From, To) :- dataflow_dispatch_arg_to_param_nodejs(From, To).
 
 % the param an arg flows into, the arg bound
 dataflow_arg_to_param(Arg, Param) :-

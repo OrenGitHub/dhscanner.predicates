@@ -151,6 +151,8 @@ callgraph_reach_call_site_resolves_to(CallSite, Callee) :-
     kb_func_def(Callee, FuncName, _, DirPath).
 callgraph_reach_call_site_resolves_to(CallSite, Callee) :-
     callgraph_class_method_callee(CallSite, Callee).
+callgraph_reach_call_site_resolves_to(CallSite, Callee) :-
+    callgraph_dispatch_callee_nodejs(CallSite, Callee).
 callgraph_reach_call_site_resolves_to(CallSite, Lambda) :-
     kb_arg_i_for_call(Lambda, _, CallSite).
 callgraph_reach_call_site_resolves_to(CallSite, Script) :-

@@ -3,6 +3,27 @@
 Semver, see [CONTRIBUTING.md](CONTRIBUTING.md#versioning). Every release
 records the kbgen version whose `kb_*` facts it targets ( `tests/kb_schema.pl` ).
 
+## v8.0.0
+
+Targets: dhscanner-kbgen 2.13.0 ( `kb_field_read_of_class/3`, new ).
+
+- `endpoints/nodejs/nestjs.pl` ( new ): NestJS endpoints. A method decorated
+  with `@Get` / `@Post` / `@Put` / `@Delete` / `@Patch` / `@Options` /
+  `@Head` / `@All` ( `@nestjs/common` ), the url joined from the
+  `@Controller` prefix ( a string, or the `path` of an object ) and the
+  method path. User input = handler params decorated with `@Body` /
+  `@Query` / `@Param` / `@Headers` / `@Req` / `@Request` /
+  `@UploadedFile(s)`.
+- `sinks/db/nodejs/typeorm.pl` ( new ): TypeORM SQL sinks, the schema
+  builders `new Table( .. )` / `new TableColumn( .. )` ( column defaults are
+  spliced into the DDL verbatim ) and `EntityManager` / `DataSource` /
+  `QueryRunner` `.query( sql, .. )` unless the sql is a constant.
+- `callgraph/nodejs/dispatch.pl` ( new ), `dataflow/nodejs/dispatch.pl`
+  ( new ): a dispatch table of methods called through
+  `Function.prototype.call` ( `this.handlerOf( key ).call( this, params )`
+  over `{ a: this.a, b: this.b }[ key ]` ) calls every method of the table ;
+  arg I + 1 of `.call` flows into param I. Not narrowed by the key.
+
 ## v7.1.0
 
 Targets: dhscanner-kbgen 2.12.0 ( unchanged ).

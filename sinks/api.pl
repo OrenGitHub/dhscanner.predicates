@@ -19,6 +19,7 @@
 :- [ 'predicates/sinks/db/golang/gorm' ].
 :- [ 'predicates/sinks/db/golang/xorm' ].
 :- [ 'predicates/sinks/db/nodejs/prisma' ].
+:- [ 'predicates/sinks/db/nodejs/typeorm' ].
 :- [ 'predicates/sinks/db/java/jpa' ].
 :- [ 'predicates/sinks/db/python/django' ].
 :- [ 'predicates/sinks/db/ruby/mini_sql' ].
@@ -35,6 +36,7 @@ sinks_cmd_exec(Call) :- sinks_cmd_exec_golang(Call).
 
 sinks_sqli(Call) :- sinks_sqli_php_yii(Call).
 sinks_sqli(Call) :- sinks_sqli_nodejs_prisma(Call).
+sinks_sqli(Call) :- sinks_sqli_nodejs_typeorm(Call).
 sinks_sqli(Call) :- sinks_sqli_java_jpa(Call).
 sinks_sqli(Call) :- sinks_sqli_python_django(Call).
 sinks_sqli(Call) :- sinks_sqli_ruby_mini_sql(Call).
