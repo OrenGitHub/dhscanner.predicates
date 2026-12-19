@@ -1,5 +1,7 @@
 :- style_check(-singleton).
 
+:- dynamic kb_class_def/3.
+
 :- [ 'predicates/dataflow/php/blade' ].
 :- [ 'predicates/dataflow/php/globals' ].
 :- [ 'predicates/dataflow/php/native' ].
@@ -27,7 +29,12 @@ dataflow_bounded_intra_path(A, C, N, Visited, [(A, B)|Path]) :-
 % Blade template, `php/blade.pl` ; a php global written then read in a
 % callee, `php/globals.pl` ). Bounded like every other edge : each one
 % counts against the path length.
-dataflow_edge(A, B) :- kb_dataflow_edge(A, B).
+%
+% The kb's edge from a value into `this` ( a field write `this.f = v` makes
+% the whole object hold `v` ) is left out : the object would then taint
+% every call on it. The value reaches the reads of that very field instead
+% ( `fields.pl` ).
+dataflow_edge(A, B) :- kb_dataflow_edge(A, B), \+ kb_class_def(B, _, _).
 dataflow_edge(A, B) :- dataflow_edge_blade(A, B).
 dataflow_edge(A, B) :- dataflow_edge_php_globals(A, B).
 dataflow_edge(A, B) :- dataflow_edge_lambda_return(A, B).

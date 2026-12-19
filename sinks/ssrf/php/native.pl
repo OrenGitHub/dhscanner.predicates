@@ -1,6 +1,7 @@
 :- style_check(-singleton).
 
 :- dynamic kb_call_method_of_return_value/3.
+:- dynamic kb_arg_i_for_call/3.
 
 % -----------------------------------------------------------------------------
 % sinks_ssrf_php( Call )
@@ -124,3 +125,47 @@ laravel_http_builder(withUrlParameters).
 laravel_http_builder(withUserAgent).
 laravel_http_builder(withoutRedirecting).
 laravel_http_builder(withoutVerifying).
+
+% -----------------------------------------------------------------------------
+% sinks_ssrf_url_arg_php( Call, Arg )
+%
+% The arg of an outgoing request that holds its url : a value that reaches
+% the request only through another arg ( a body, form params, headers ) or
+% its receiver ( a builder's body ) does not choose where it goes :
+%
+%   $client->post( $url, [ 'form_params' => [ 'token' => $t ] ] )   $url ( arg 0 ), not $t
+%   $client->request( 'POST', $url, .. )                            $url ( arg 1 )
+%   $client->{ $verb }( $url, .. )                                  $url ( arg 0 )
+%   Http::withBody( $payload )->post( $url )                        $url ( arg 0 ), not $payload
+%   Http::send( 'GET', $url )                                       $url ( arg 1 )
+%
+% `send` / `sendAsync` / `sendRequest` take a whole request object : arg 0.
+% A Guzzle `base_uri` set in the client's constructor is not covered yet.
+% -----------------------------------------------------------------------------
+
+sinks_ssrf_url_arg_php(Call, Arg) :-
+    guzzle_client(Client),
+    guzzle_client_method(Method),
+    atomic_list_concat([Client, Method], '.', Fqn),
+    kb_call_resolved(Call, Fqn),
+    guzzle_url_arg_index(Method, Index),
+    kb_arg_i_for_call(Arg, Index, Call).
+sinks_ssrf_url_arg_php(Call, Arg) :-
+    laravel_http_verb(Verb),
+    atomic_list_concat(['Illuminate.Support.Facades.Http', Verb], '.', Fqn),
+    kb_call_resolved(Call, Fqn),
+    laravel_url_arg_index(Verb, Index),
+    kb_arg_i_for_call(Arg, Index, Call).
+sinks_ssrf_url_arg_php(Call, Arg) :-
+    laravel_http_verb(Verb),
+    kb_call_method_of_return_value(Call, Verb, Inner),
+    laravel_pending_request(Inner),
+    laravel_url_arg_index(Verb, Index),
+    kb_arg_i_for_call(Arg, Index, Call).
+
+guzzle_url_arg_index(request, 1) :- !.
+guzzle_url_arg_index(requestAsync, 1) :- !.
+guzzle_url_arg_index(_, 0).
+
+laravel_url_arg_index(send, 1) :- !.
+laravel_url_arg_index(_, 0).

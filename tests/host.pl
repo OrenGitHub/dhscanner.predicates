@@ -14,6 +14,10 @@
 
 host_calls(callgraph_reaches_call_bounded/3).
 host_calls(callgraph_reaches_call_bounded_chain/4).
+host_calls(callgraph_callables_within/3).
+host_calls(callgraph_reach_bfs_parents/5).
+host_calls(callgraph_reach_chain_to/5).
+host_calls(dataflow_reach/3).
 host_calls(dataflow_bounded_intra_path/5).
 host_calls(dataflow_inter_path/3).
 host_calls(endpoints_http/4).
@@ -39,3 +43,4 @@ host_calls(sinks_http_request/1).
 host_calls(sinks_open_redirect/1).
 host_calls(sinks_sqli/1).
 host_calls(sinks_ssrf/1).
+host_calls(sinks_ssrf_url_arg/2).

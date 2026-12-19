@@ -3,6 +3,25 @@
 Semver, see [CONTRIBUTING.md](CONTRIBUTING.md#versioning). Every release
 records the kbgen version whose `kb_*` facts it targets ( `tests/kb_schema.pl` ).
 
+## v9.1.0
+
+Targets: dhscanner-kbgen 2.14.0 ( unchanged ).
+
+- `sinks/ssrf/php/native.pl`: `sinks_ssrf_url_arg_php/2`, the arg of an
+  outgoing request that holds its url ( arg 0 ; arg 1 of Guzzle `request` /
+  `requestAsync` and of the `Http` facade's `send` ). `sinks/api.pl`:
+  `sinks_ssrf_url_arg/2`. Hosts reach an SSRF sink with a url arg only
+  through it : a value in the body, the form params or a builder's body
+  does not choose where the request goes.
+- `dataflow/api.pl`: the kb's edge from a value into `this` ( a field write
+  makes the whole object hold the value ) is left out ; the value reaches
+  the reads of that very field ( `dataflow/fields.pl` ). One tainted field
+  no longer taints every call on the object.
+- `tests/host.pl`: the host also calls `callgraph_callables_within/3`,
+  `callgraph_reach_bfs_parents/5`, `callgraph_reach_chain_to/5`,
+  `dataflow_reach/3` and `sinks_ssrf_url_arg/2` ( queryengine's stored
+  input readers query ).
+
 ## v9.0.0
 
 Targets: dhscanner-kbgen 2.14.0 ( `kb_field_read_of_value/3`,

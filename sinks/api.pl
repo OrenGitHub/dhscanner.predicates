@@ -64,6 +64,11 @@ sinks_ssrf(Call) :- sinks_ssrf_ruby(Call).
 sinks_ssrf(Call) :- sinks_ssrf_csharp(Call).
 sinks_ssrf(Call) :- sinks_ssrf_php(Call).
 
+% sinks_ssrf_url_arg( Call, Arg ) : the arg of an SSRF sink that holds its
+% url. A sink with one is reached only through it ; a sink without one
+% ( a language whose catalog says nothing yet ) through any arg.
+sinks_ssrf_url_arg(Call, Arg) :- sinks_ssrf_url_arg_php(Call, Arg).
+
 sinks_http_request(Call) :- sinks_http_request_golang(Call).
 
 sinks_arbitrary_file_read(Call) :- sinks_arbitrary_file_read_nodejs(Call).
