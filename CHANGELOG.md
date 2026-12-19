@@ -3,6 +3,62 @@
 Semver, see [CONTRIBUTING.md](CONTRIBUTING.md#versioning). Every release
 records the kbgen version whose `kb_*` facts it targets ( `tests/kb_schema.pl` ).
 
+## v9.0.0
+
+Targets: dhscanner-kbgen 2.14.0 ( `kb_field_read_of_value/3`,
+`kb_field_write_of_class/3`, `kb_call_method_of_value/3`, new ).
+
+- `utils/types/php/eloquent.pl`: `utils_value_of_class_php/2`, a value that
+  holds an instance of a 1st party class : a param typed with it, an untyped
+  param a call site passes one ( `utils_call_site_of_method_php/2` ), a field
+  of `$this` or of such a value that a method writes one to, a `new C` or
+  what a resolved call returns ( `callgraph_value_class/2` ), the event param
+  of a Laravel listener, or an Eloquent to-one relation read as a property
+  ( `utils_relation_php_eloquent/3` : `belongsTo` / `hasOne` / `morphOne` /
+  `hasOneThrough`, possibly chained ), at most 4 hops.
+  `utils_model_php_eloquent/2` only takes the Eloquent supers ( `Model`,
+  `User` ).
+- `sinks/db/php/eloquent.pl`: an attribute of a model instance is a read of
+  that column ( `function notify( Post $post ) { .. $post->title .. }` ).
+- `callgraph/return_value.pl` ( new ): a method called on what a call returns
+  ( `new C`, `return new C`, `return $this`, any depth of fluent calls ).
+- `callgraph/php/laravel.pl` ( new ): a job's `dispatch` family runs its
+  `handle` and constructor ; `event( new E )` / `E::dispatch` runs the
+  `handle` of every listener the event service provider's `$listen` maps
+  `E` to ( `<dhscanner-instrumentation>[array-item]` pairs, parsers ).
+- `callgraph/php/value.pl` ( new ): a method called on a value of a 1st party
+  class ( `utils_value_of_class_php/2` ).
+- `dataflow/php/native.pl` ( new ): data that moves into an arg or the
+  receiver : `file_put_contents( P, C )` ( C -> P ), `ZipArchive::open( P )`
+  ( P -> the archive ), `ZipArchive::extractTo( D )` ( the archive -> D ).
+- `dataflow/fields.pl` ( new ): a value written to a field of `this` flows to
+  the reads of that field in the class's methods.
+- `dataflow/php/laravel.pl` ( new ): a job's `dispatch` args flow to its
+  constructor's params, in order.
+- `sinks/ssrf/php/native.pl` ( new ): `sinks_ssrf_php/1`, outgoing http
+  requests from PHP. Guzzle ( `GuzzleHttp\Client` built in place or typed ):
+  the verbs, their `Async` forms, `request` / `send` / `sendRequest`, and a
+  method whose name is not a constant ( `$client->{ $verb }( url )`, the
+  method `<dhscanner-instrumentation>[dynamic-method]` of parsers >= 1.1.81 ).
+  The Laravel `Http` facade : a verb on the facade, or on a chain of its
+  pending request builders ( `Http::withHeaders( .. )->timeout( 5 )->post( url )` ).
+- `sinks/api.pl`: `sinks_ssrf/1` includes PHP.
+- `utils/types/php/eloquent.pl`: a model extends `Model` / `User` through
+  1st party classes too ( `class Post extends BaseModel`,
+  `utils_model_php_eloquent/2` ). The soft delete scopes ( `withTrashed`,
+  `onlyTrashed`, `withoutTrashed` ) and `query` return a Builder. A query
+  may start on a param that holds a class name
+  ( `function import( $class ) { $class::withTrashed() .. }` ) : its models
+  are the `X::class` args every call site passes at that index
+  ( `utils_class_value_of_param_php/2`, `utils_receiver_param_php/2` ).
+- `sinks/db/php/eloquent.pl`: more writes : `create` / `forceCreate` /
+  `insert` ( values in arg 0 ), `firstOrNew` / `firstOrCreate` /
+  `updateOrCreate` ( values in arg 1 ), on a query or on the model itself.
+  Values that are not an array literal may hold any column : the write's
+  column is `'*'` and its value the whole array. Hosts match a `'*'` write
+  with a read of any column ( queryengine `templateDBReads.pl` ).
+
+
 ## v8.0.0
 
 Targets: dhscanner-kbgen 2.13.0 ( `kb_field_read_of_class/3`, new ).

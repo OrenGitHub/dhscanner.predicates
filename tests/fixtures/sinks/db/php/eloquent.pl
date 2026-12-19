@@ -76,3 +76,108 @@ must_not(sinks_db_read_php_eloquent_column(startloc_51_9_endloc_51_40_app_slash_
 % wired into the family api
 must(sinks_db_read_column(startloc_70_9_endloc_70_68_app_slash_Http_slash_Controllers_slash_PostController_dot_php, startloc_8_7_endloc_8_10_app_slash_Models_slash_Post_dot_php, 'title')).
 must(sinks_db_read_column(startloc_40_9_endloc_40_40_app_slash_Http_slash_Controllers_slash_PostController_dot_php, startloc_8_7_endloc_8_10_app_slash_Models_slash_Post_dot_php, '*')).
+
+% the update array of Post::where( .. )->update( [ 'title' => $title ] ) is an array literal
+kb_call_resolved(startloc_20_44_endloc_20_69_app_slash_Http_slash_Controllers_slash_PostController_dot_php, '<dhscanner-instrumentation>[arrayify]').
+% Post::create( [ 'title' => $title ] )
+kb_call_method_of_1st_party_imported_name(startloc_90_9_endloc_90_50_app_slash_Http_slash_Controllers_slash_PostController_dot_php, 'create', 'Post', 'app/Models/Post.php').
+kb_arg_i_for_call(startloc_90_22_endloc_90_49_app_slash_Http_slash_Controllers_slash_PostController_dot_php, 0, startloc_90_9_endloc_90_50_app_slash_Http_slash_Controllers_slash_PostController_dot_php).
+kb_call_resolved(startloc_90_22_endloc_90_49_app_slash_Http_slash_Controllers_slash_PostController_dot_php, '<dhscanner-instrumentation>[arrayify]').
+kb_keyword_arg_for_call('title', startloc_85_9_endloc_85_14_app_slash_Http_slash_Controllers_slash_PostController_dot_php, startloc_90_22_endloc_90_49_app_slash_Http_slash_Controllers_slash_PostController_dot_php).
+
+% a param holding a class name : $class::withTrashed()->firstOrNew( [ .. ], $values )
+% class BaseModel extends Model { .. } ; class Tag extends BaseModel { .. }
+kb_class_def(startloc_6_7_endloc_6_15_app_slash_Models_slash_BaseModel_dot_php, 'BaseModel', 'app/Models/BaseModel.php').
+kb_class_has_3rd_party_super(startloc_6_7_endloc_6_15_app_slash_Models_slash_BaseModel_dot_php, 'Model', 'Illuminate.Database.Eloquent.Model').
+kb_class_def(startloc_7_7_endloc_7_9_app_slash_Models_slash_Tag_dot_php, 'Tag', 'app/Models/Tag.php').
+kb_class_has_1st_party_super(startloc_7_7_endloc_7_9_app_slash_Models_slash_Tag_dot_php, 'BaseModel', 'app/Models/BaseModel.php').
+kb_class_def(startloc_10_7_endloc_10_14_app_slash_Jobs_slash_Importer_dot_php, 'Importer', 'app/Jobs/Importer.php').
+kb_method_of_class(startloc_40_5_endloc_60_5_app_slash_Jobs_slash_Importer_dot_php, startloc_10_7_endloc_10_14_app_slash_Jobs_slash_Importer_dot_php).
+kb_method_has_name(startloc_40_5_endloc_60_5_app_slash_Jobs_slash_Importer_dot_php, 'import').
+kb_param_i_of_callable(startloc_40_30_endloc_40_35_app_slash_Jobs_slash_Importer_dot_php, 0, startloc_40_5_endloc_60_5_app_slash_Jobs_slash_Importer_dot_php).
+kb_dataflow_edge(startloc_40_30_endloc_40_35_app_slash_Jobs_slash_Importer_dot_php, startloc_50_28_endloc_50_48_app_slash_Jobs_slash_Importer_dot_php).
+kb_call_resolved(startloc_50_28_endloc_50_48_app_slash_Jobs_slash_Importer_dot_php, 'Unknown.withTrashed').
+kb_call_method_of_return_value(startloc_50_28_endloc_53_17_app_slash_Jobs_slash_Importer_dot_php, 'firstOrNew', startloc_50_28_endloc_50_48_app_slash_Jobs_slash_Importer_dot_php).
+kb_arg_i_for_call(startloc_51_21_endloc_51_60_app_slash_Jobs_slash_Importer_dot_php, 0, startloc_50_28_endloc_53_17_app_slash_Jobs_slash_Importer_dot_php).
+kb_call_resolved(startloc_51_21_endloc_51_60_app_slash_Jobs_slash_Importer_dot_php, '<dhscanner-instrumentation>[arrayify]').
+kb_keyword_arg_for_call('id', startloc_51_30_endloc_51_33_app_slash_Jobs_slash_Importer_dot_php, startloc_51_21_endloc_51_60_app_slash_Jobs_slash_Importer_dot_php).
+kb_arg_i_for_call(startloc_48_13_endloc_48_19_app_slash_Jobs_slash_Importer_dot_php, 1, startloc_50_28_endloc_53_17_app_slash_Jobs_slash_Importer_dot_php).
+% $this->import( Tag::class ) ; $this->import( Cache::class )
+kb_call_method_of_class(startloc_20_9_endloc_20_40_app_slash_Jobs_slash_Importer_dot_php, 'import', startloc_10_7_endloc_10_14_app_slash_Jobs_slash_Importer_dot_php).
+kb_arg_i_for_call(startloc_20_22_endloc_20_32_app_slash_Jobs_slash_Importer_dot_php, 0, startloc_20_9_endloc_20_40_app_slash_Jobs_slash_Importer_dot_php).
+kb_field_read_of_1st_party_imported_name(startloc_20_22_endloc_20_32_app_slash_Jobs_slash_Importer_dot_php, 'class', 'Tag', 'app/Models/Tag.php').
+kb_call_method_of_class(startloc_21_9_endloc_21_40_app_slash_Jobs_slash_Importer_dot_php, 'import', startloc_10_7_endloc_10_14_app_slash_Jobs_slash_Importer_dot_php).
+kb_arg_i_for_call(startloc_21_22_endloc_21_34_app_slash_Jobs_slash_Importer_dot_php, 0, startloc_21_9_endloc_21_40_app_slash_Jobs_slash_Importer_dot_php).
+kb_field_read_of_1st_party_imported_name(startloc_21_22_endloc_21_34_app_slash_Jobs_slash_Importer_dot_php, 'class', 'Cache', 'app/Support/Cache.php').
+% function other( $class ) { $class::query()->create( $values ) } : nobody passes it a class
+kb_method_of_class(startloc_65_5_endloc_75_5_app_slash_Jobs_slash_Importer_dot_php, startloc_10_7_endloc_10_14_app_slash_Jobs_slash_Importer_dot_php).
+kb_method_has_name(startloc_65_5_endloc_75_5_app_slash_Jobs_slash_Importer_dot_php, 'other').
+kb_param_i_of_callable(startloc_65_30_endloc_65_35_app_slash_Jobs_slash_Importer_dot_php, 0, startloc_65_5_endloc_75_5_app_slash_Jobs_slash_Importer_dot_php).
+kb_dataflow_edge(startloc_65_30_endloc_65_35_app_slash_Jobs_slash_Importer_dot_php, startloc_70_9_endloc_70_24_app_slash_Jobs_slash_Importer_dot_php).
+kb_call_resolved(startloc_70_9_endloc_70_24_app_slash_Jobs_slash_Importer_dot_php, 'Unknown.query').
+kb_call_method_of_return_value(startloc_70_9_endloc_70_30_app_slash_Jobs_slash_Importer_dot_php, 'create', startloc_70_9_endloc_70_24_app_slash_Jobs_slash_Importer_dot_php).
+kb_arg_i_for_call(startloc_48_13_endloc_48_19_app_slash_Jobs_slash_Importer_dot_php, 0, startloc_70_9_endloc_70_30_app_slash_Jobs_slash_Importer_dot_php).
+
+must(sinks_db_write_php_eloquent_model(startloc_90_9_endloc_90_50_app_slash_Http_slash_Controllers_slash_PostController_dot_php, startloc_8_7_endloc_8_10_app_slash_Models_slash_Post_dot_php)).
+must(sinks_db_write_column(startloc_90_9_endloc_90_50_app_slash_Http_slash_Controllers_slash_PostController_dot_php, startloc_8_7_endloc_8_10_app_slash_Models_slash_Post_dot_php, 'title', startloc_85_9_endloc_85_14_app_slash_Http_slash_Controllers_slash_PostController_dot_php)).
+must(sinks_db_write_php_eloquent_model(startloc_50_28_endloc_53_17_app_slash_Jobs_slash_Importer_dot_php, startloc_7_7_endloc_7_9_app_slash_Models_slash_Tag_dot_php)).
+must(sinks_db_write_column(startloc_50_28_endloc_53_17_app_slash_Jobs_slash_Importer_dot_php, startloc_7_7_endloc_7_9_app_slash_Models_slash_Tag_dot_php, '*', startloc_48_13_endloc_48_19_app_slash_Jobs_slash_Importer_dot_php)).
+% an array literal names its columns, the attributes of arg 0 are only searched
+must_not(sinks_db_write_column(startloc_90_9_endloc_90_50_app_slash_Http_slash_Controllers_slash_PostController_dot_php, _, '*', _)).
+must_not(sinks_db_write_column(startloc_20_9_endloc_20_70_app_slash_Http_slash_Controllers_slash_PostController_dot_php, _, '*', _)).
+must_not(sinks_db_write_column(startloc_50_28_endloc_53_17_app_slash_Jobs_slash_Importer_dot_php, _, 'id', _)).
+% Cache::class is no model, and a param nobody passes a class to has none
+must_not(sinks_db_write_php_eloquent_model(startloc_50_28_endloc_53_17_app_slash_Jobs_slash_Importer_dot_php, startloc_7_7_endloc_7_11_app_slash_Support_slash_Cache_dot_php)).
+must_not(sinks_db_write_php_eloquent(startloc_70_9_endloc_70_30_app_slash_Jobs_slash_Importer_dot_php)).
+
+% class Post extends Model { .. } ( sinks )
+kb_class_def(startloc_8_7_endloc_8_10_app_slash_Models_slash_Post_dot_php, 'Post', 'app/Models/Post.php').
+kb_class_has_3rd_party_super(startloc_8_7_endloc_8_10_app_slash_Models_slash_Post_dot_php, 'Model', 'Illuminate.Database.Eloquent.Model').
+kb_class_def(startloc_7_7_endloc_7_11_app_slash_Support_slash_Cache_dot_php, 'Cache', 'app/Support/Cache.php').
+kb_class_has_3rd_party_super(startloc_7_7_endloc_7_11_app_slash_Support_slash_Cache_dot_php, 'Store', 'Illuminate.Cache.Store').
+% class Notifier { use Sends; .. } : the trait is a super
+kb_class_def(startloc_10_7_endloc_10_14_app_slash_Services_slash_Notifier_dot_php, 'Notifier', 'app/Services/Notifier.php').
+kb_class_def(startloc_5_7_endloc_5_11_app_slash_Traits_slash_Sends_dot_php, 'Sends', 'app/Traits/Sends.php').
+kb_class_has_1st_party_super(startloc_10_7_endloc_10_14_app_slash_Services_slash_Notifier_dot_php, 'Sends', 'app/Traits/Sends.php').
+% public function __construct( Post $post ) { $this->post = $post; }
+kb_method_of_class(startloc_20_5_endloc_23_5_app_slash_Services_slash_Notifier_dot_php, startloc_10_7_endloc_10_14_app_slash_Services_slash_Notifier_dot_php).
+kb_method_has_name(startloc_20_5_endloc_23_5_app_slash_Services_slash_Notifier_dot_php, '__construct').
+kb_param_i_of_callable(startloc_20_38_endloc_20_42_app_slash_Services_slash_Notifier_dot_php, 0, startloc_20_5_endloc_23_5_app_slash_Services_slash_Notifier_dot_php).
+kb_param_has_resolved_type(startloc_20_38_endloc_20_42_app_slash_Services_slash_Notifier_dot_php, '<1st-party>[app/Models/Post.php].Post').
+kb_field_write_of_class(startloc_20_38_endloc_20_42_app_slash_Services_slash_Notifier_dot_php, 'post', startloc_10_7_endloc_10_14_app_slash_Services_slash_Notifier_dot_php).
+% public function run() { $this->send( $this->post ); }
+kb_method_of_class(startloc_30_5_endloc_33_5_app_slash_Services_slash_Notifier_dot_php, startloc_10_7_endloc_10_14_app_slash_Services_slash_Notifier_dot_php).
+kb_method_has_name(startloc_30_5_endloc_33_5_app_slash_Services_slash_Notifier_dot_php, 'run').
+kb_field_read_of_class(startloc_32_20_endloc_32_30_app_slash_Services_slash_Notifier_dot_php, 'post', startloc_10_7_endloc_10_14_app_slash_Services_slash_Notifier_dot_php).
+kb_call_method_of_class(startloc_32_9_endloc_32_40_app_slash_Services_slash_Notifier_dot_php, 'send', startloc_10_7_endloc_10_14_app_slash_Services_slash_Notifier_dot_php).
+kb_called_from(startloc_32_9_endloc_32_40_app_slash_Services_slash_Notifier_dot_php, startloc_30_5_endloc_33_5_app_slash_Services_slash_Notifier_dot_php).
+kb_arg_i_for_call(startloc_32_20_endloc_32_30_app_slash_Services_slash_Notifier_dot_php, 0, startloc_32_9_endloc_32_40_app_slash_Services_slash_Notifier_dot_php).
+% trait Sends { public function send( $post ) { .. $post->title .. } }
+kb_method_of_class(startloc_10_5_endloc_20_5_app_slash_Traits_slash_Sends_dot_php, startloc_5_7_endloc_5_11_app_slash_Traits_slash_Sends_dot_php).
+kb_method_has_name(startloc_10_5_endloc_20_5_app_slash_Traits_slash_Sends_dot_php, 'send').
+kb_param_i_of_callable(startloc_10_26_endloc_10_30_app_slash_Traits_slash_Sends_dot_php, 0, startloc_10_5_endloc_20_5_app_slash_Traits_slash_Sends_dot_php).
+kb_param_has_resolved_type(startloc_10_26_endloc_10_30_app_slash_Traits_slash_Sends_dot_php, 'Unknown').
+kb_field_read_of_value(startloc_12_17_endloc_12_28_app_slash_Traits_slash_Sends_dot_php, 'title', startloc_10_26_endloc_10_30_app_slash_Traits_slash_Sends_dot_php).
+% public function show( Post $post ) { return $post->body; }
+kb_method_of_class(startloc_40_5_endloc_42_5_app_slash_Services_slash_Notifier_dot_php, startloc_10_7_endloc_10_14_app_slash_Services_slash_Notifier_dot_php).
+kb_param_i_of_callable(startloc_40_30_endloc_40_34_app_slash_Services_slash_Notifier_dot_php, 0, startloc_40_5_endloc_42_5_app_slash_Services_slash_Notifier_dot_php).
+kb_param_has_resolved_type(startloc_40_30_endloc_40_34_app_slash_Services_slash_Notifier_dot_php, '<1st-party>[app/Models/Post.php].Post').
+kb_field_read_of_value(startloc_41_16_endloc_41_27_app_slash_Services_slash_Notifier_dot_php, 'body', startloc_40_30_endloc_40_34_app_slash_Services_slash_Notifier_dot_php).
+% public function flush( Cache $cache ) { return $cache->key; } : not a model
+kb_method_of_class(startloc_50_5_endloc_52_5_app_slash_Services_slash_Notifier_dot_php, startloc_10_7_endloc_10_14_app_slash_Services_slash_Notifier_dot_php).
+kb_param_i_of_callable(startloc_50_30_endloc_50_35_app_slash_Services_slash_Notifier_dot_php, 0, startloc_50_5_endloc_52_5_app_slash_Services_slash_Notifier_dot_php).
+kb_param_has_resolved_type(startloc_50_30_endloc_50_35_app_slash_Services_slash_Notifier_dot_php, '<1st-party>[app/Support/Cache.php].Cache').
+kb_field_read_of_value(startloc_51_16_endloc_51_26_app_slash_Services_slash_Notifier_dot_php, 'key', startloc_50_30_endloc_50_35_app_slash_Services_slash_Notifier_dot_php).
+% public function orphan( $post ) { return $post->title; } : nobody calls it
+kb_method_of_class(startloc_60_5_endloc_62_5_app_slash_Services_slash_Notifier_dot_php, startloc_10_7_endloc_10_14_app_slash_Services_slash_Notifier_dot_php).
+kb_method_has_name(startloc_60_5_endloc_62_5_app_slash_Services_slash_Notifier_dot_php, 'orphan').
+kb_param_i_of_callable(startloc_60_30_endloc_60_34_app_slash_Services_slash_Notifier_dot_php, 0, startloc_60_5_endloc_62_5_app_slash_Services_slash_Notifier_dot_php).
+kb_param_has_resolved_type(startloc_60_30_endloc_60_34_app_slash_Services_slash_Notifier_dot_php, 'Unknown').
+kb_field_read_of_value(startloc_61_16_endloc_61_27_app_slash_Services_slash_Notifier_dot_php, 'title', startloc_60_30_endloc_60_34_app_slash_Services_slash_Notifier_dot_php).
+
+% an attribute read off a model : through an untyped trait param, a $this field and a typed ctor param
+must(sinks_db_read_column(startloc_12_17_endloc_12_28_app_slash_Traits_slash_Sends_dot_php, startloc_8_7_endloc_8_10_app_slash_Models_slash_Post_dot_php, 'title')).
+must(sinks_db_read_column(startloc_41_16_endloc_41_27_app_slash_Services_slash_Notifier_dot_php, startloc_8_7_endloc_8_10_app_slash_Models_slash_Post_dot_php, 'body')).
+must_not(sinks_db_read_column(startloc_51_16_endloc_51_26_app_slash_Services_slash_Notifier_dot_php, _, _)).
+must_not(sinks_db_read_column(startloc_61_16_endloc_61_27_app_slash_Services_slash_Notifier_dot_php, _, _)).
+must_not(sinks_db_read_column(startloc_12_17_endloc_12_28_app_slash_Traits_slash_Sends_dot_php, _, 'body')).

@@ -31,6 +31,7 @@
 :- [ 'predicates/sinks/db/csharp/efcore' ].
 :- [ 'predicates/sinks/db/php/eloquent' ].
 :- [ 'predicates/sinks/files/php/native' ].
+:- [ 'predicates/sinks/ssrf/php/native' ].
 
 sinks_cmd_exec(Call) :- sinks_cmd_exec_golang(Call).
 
@@ -61,6 +62,7 @@ sinks_ssrf(Call) :- sinks_ssrf_nodejs_fetch(Call).
 sinks_ssrf(Call) :- sinks_ssrf_java(Call).
 sinks_ssrf(Call) :- sinks_ssrf_ruby(Call).
 sinks_ssrf(Call) :- sinks_ssrf_csharp(Call).
+sinks_ssrf(Call) :- sinks_ssrf_php(Call).
 
 sinks_http_request(Call) :- sinks_http_request_golang(Call).
 

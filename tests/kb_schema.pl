@@ -1,7 +1,7 @@
 % -----------------------------------------------------------------------------
 % kb_* fact vocabulary this release of dhscanner.predicates targets.
 %
-% Target : dhscanner-kbgen 2.13.0 ( Hackage ). Every fact kbgen emits is listed
+% Target : dhscanner-kbgen 2.14.0 ( Hackage ). Every fact kbgen emits is listed
 % here, with its arity, as `dynamic` + `discontiguous`, so that :
 %
 %   - a fixture kb only has to state the facts it cares about ; a catalog
@@ -16,7 +16,7 @@
 % src/Kbgen.hs ), and record the new kbgen version here and in CHANGELOG.md.
 % -----------------------------------------------------------------------------
 
-kb_schema_kbgen_version('2.13.0').
+kb_schema_kbgen_version('2.14.0').
 
 kb_schema_fact(kb_arg_i_for_call/3).
 kb_schema_fact(kb_assign_value_to_toplevel_varname/4).
@@ -40,6 +40,9 @@ kb_schema_fact(kb_class_def/3).
 kb_schema_fact(kb_class_defined_in_dir/2).
 kb_schema_fact(kb_class_has_1st_party_super/3).
 kb_schema_fact(kb_class_has_3rd_party_super/3).
+kb_schema_fact(kb_field_read_of_value/3).
+kb_schema_fact(kb_call_method_of_value/3).
+kb_schema_fact(kb_field_write_of_class/3).
 kb_schema_fact(kb_class_has_annotation/2).
 kb_schema_fact(kb_class_name/2).
 kb_schema_fact(kb_comparison/4).

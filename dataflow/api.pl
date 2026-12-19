@@ -2,6 +2,9 @@
 
 :- [ 'predicates/dataflow/php/blade' ].
 :- [ 'predicates/dataflow/php/globals' ].
+:- [ 'predicates/dataflow/php/native' ].
+:- [ 'predicates/dataflow/php/laravel' ].
+:- [ 'predicates/dataflow/fields' ].
 :- [ 'predicates/dataflow/nodejs/dispatch' ].
 
 dataflow_intra_path(U, V, Path) :-
@@ -28,6 +31,8 @@ dataflow_edge(A, B) :- kb_dataflow_edge(A, B).
 dataflow_edge(A, B) :- dataflow_edge_blade(A, B).
 dataflow_edge(A, B) :- dataflow_edge_php_globals(A, B).
 dataflow_edge(A, B) :- dataflow_edge_lambda_return(A, B).
+dataflow_edge(A, B) :- dataflow_edge_php_native(A, B).
+dataflow_edge(A, B) :- dataflow_edge_field(A, B).
 
 % a value a lambda returns flows to the lambda value itself, so a call through
 % a variable holding the lambda gets it ( the kb's callee -> call result edge ) :
@@ -194,6 +199,8 @@ dataflow_inter_callee(Call, Func) :-
     kb_func_def(Func, FuncName, FuncDefinedInFile, _).
 dataflow_inter_callee(Call, Method) :-
     callgraph_class_method_callee(Call, Method).
+dataflow_inter_callee(Call, Constructor) :-
+    dataflow_inter_callee_laravel_job(Call, Constructor).
 
 % a call on a typed 1st party receiver, the call bound : the method as looked
 % up from the declared class ( or interface ) and from each 1st party subclass

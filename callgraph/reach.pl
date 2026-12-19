@@ -153,6 +153,14 @@ callgraph_reach_call_site_resolves_to(CallSite, Callee) :-
     callgraph_class_method_callee(CallSite, Callee).
 callgraph_reach_call_site_resolves_to(CallSite, Callee) :-
     callgraph_dispatch_callee_nodejs(CallSite, Callee).
+callgraph_reach_call_site_resolves_to(CallSite, Callee) :-
+    callgraph_return_value_callee(CallSite, Callee).
+callgraph_reach_call_site_resolves_to(CallSite, Callee) :-
+    callgraph_laravel_job_callee(CallSite, Callee).
+callgraph_reach_call_site_resolves_to(CallSite, Callee) :-
+    callgraph_laravel_event_callee(CallSite, Callee).
+callgraph_reach_call_site_resolves_to(CallSite, Callee) :-
+    callgraph_value_method_callee(CallSite, Callee).
 callgraph_reach_call_site_resolves_to(CallSite, Lambda) :-
     kb_arg_i_for_call(Lambda, _, CallSite).
 callgraph_reach_call_site_resolves_to(CallSite, Script) :-
