@@ -3,6 +3,18 @@
 Semver, see [CONTRIBUTING.md](CONTRIBUTING.md#versioning). Every release
 records the kbgen version whose `kb_*` facts it targets ( `tests/kb_schema.pl` ).
 
+## v9.2.0
+
+Targets: dhscanner-kbgen 2.14.0 ( unchanged ).
+
+- `dataflow/scalar.pl`: `dataflow_scalar_input/1`, a param declared with a
+  scalar type ( an id, a number, a flag, a date ; c# `System.Guid`,
+  `System.Int32`, .. as the parsers resolve them ). An endpoint that binds
+  its params by declared type rejects a value that does not parse, so such
+  a user input cannot carry text into a sink. Hosts let it reach a DBRead
+  sink only ( it still chooses the record read : IDOR ).
+- `tests/host.pl`: the host also calls `dataflow_scalar_input/1`.
+
 ## v9.1.0
 
 Targets: dhscanner-kbgen 2.14.0 ( unchanged ).

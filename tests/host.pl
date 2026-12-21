@@ -20,6 +20,7 @@ host_calls(callgraph_reach_chain_to/5).
 host_calls(dataflow_reach/3).
 host_calls(dataflow_bounded_intra_path/5).
 host_calls(dataflow_inter_path/3).
+host_calls(dataflow_scalar_input/1).
 host_calls(endpoints_http/4).
 host_calls(endpoints_http_auth/3).
 host_calls(endpoints_http_servlet/2).

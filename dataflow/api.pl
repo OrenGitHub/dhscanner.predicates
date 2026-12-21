@@ -7,6 +7,7 @@
 :- [ 'predicates/dataflow/php/native' ].
 :- [ 'predicates/dataflow/php/laravel' ].
 :- [ 'predicates/dataflow/fields' ].
+:- [ 'predicates/dataflow/scalar' ].
 :- [ 'predicates/dataflow/nodejs/dispatch' ].
 
 dataflow_intra_path(U, V, Path) :-

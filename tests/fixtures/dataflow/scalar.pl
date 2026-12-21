@@ -1,0 +1,12 @@
+% fixture : dataflow/scalar.pl
+
+% public ActionResult DeleteLyrics( [FromRoute] Guid itemId, [FromQuery] int? index, [FromQuery] string name, [FromQuery] Foo foo )
+kb_param_has_resolved_type(startloc_157_9_endloc_157_42_Jellyfin_dot_Api_slash_Controllers_slash_LyricsController_dot_cs, 'System.Guid').
+kb_param_has_resolved_type(startloc_158_9_endloc_158_40_Jellyfin_dot_Api_slash_Controllers_slash_LyricsController_dot_cs, 'System.Int32').
+kb_param_has_resolved_type(startloc_159_9_endloc_159_40_Jellyfin_dot_Api_slash_Controllers_slash_LyricsController_dot_cs, 'Unknown').
+kb_param_has_resolved_type(startloc_160_9_endloc_160_40_Jellyfin_dot_Api_slash_Controllers_slash_LyricsController_dot_cs, '<1st-party>[Jellyfin.Api/Models/Foo.cs].Foo').
+
+must(dataflow_scalar_input(startloc_157_9_endloc_157_42_Jellyfin_dot_Api_slash_Controllers_slash_LyricsController_dot_cs)).
+must(dataflow_scalar_input(startloc_158_9_endloc_158_40_Jellyfin_dot_Api_slash_Controllers_slash_LyricsController_dot_cs)).
+must_not(dataflow_scalar_input(startloc_159_9_endloc_159_40_Jellyfin_dot_Api_slash_Controllers_slash_LyricsController_dot_cs)).
+must_not(dataflow_scalar_input(startloc_160_9_endloc_160_40_Jellyfin_dot_Api_slash_Controllers_slash_LyricsController_dot_cs)).
