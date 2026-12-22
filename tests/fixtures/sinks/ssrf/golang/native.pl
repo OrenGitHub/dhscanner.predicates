@@ -2,16 +2,24 @@
 
 % http.Get( url )
 kb_call_resolved(startloc_25_14_endloc_25_28_internal_slash_fetch_slash_client_dot_go, 'net/http.Get').
+kb_arg_i_for_call(startloc_25_23_endloc_25_26_internal_slash_fetch_slash_client_dot_go, 0, startloc_25_14_endloc_25_28_internal_slash_fetch_slash_client_dot_go).
 
-% http.NewRequest( "GET", url, nil ) : building a request is not sending it
-kb_call_resolved(startloc_26_14_endloc_26_45_internal_slash_fetch_slash_client_dot_go, 'net/http.NewRequest').
+% http.NewRequestWithContext( ctx, http.MethodGet, url, nil )     ( avatar.go:165 )
+kb_call_resolved(startloc_165_14_endloc_165_70_api_slash_avatar_slash_avatar_dot_go, 'net/http.NewRequestWithContext').
+kb_arg_i_for_call(startloc_165_41_endloc_165_44_api_slash_avatar_slash_avatar_dot_go, 0, startloc_165_14_endloc_165_70_api_slash_avatar_slash_avatar_dot_go).
+kb_arg_i_for_call(startloc_165_46_endloc_165_60_api_slash_avatar_slash_avatar_dot_go, 1, startloc_165_14_endloc_165_70_api_slash_avatar_slash_avatar_dot_go).
+kb_arg_i_for_call(startloc_165_62_endloc_165_65_api_slash_avatar_slash_avatar_dot_go, 2, startloc_165_14_endloc_165_70_api_slash_avatar_slash_avatar_dot_go).
+
 % http.Post( url, contentType, body ) : not in the catalog
 kb_call_resolved(startloc_27_14_endloc_27_50_internal_slash_fetch_slash_client_dot_go, 'net/http.Post').
 
 must(sinks_http_request_golang(startloc_25_14_endloc_25_28_internal_slash_fetch_slash_client_dot_go)).
 % wired into the family api ( sinks_http_request/1, not sinks_ssrf/1 )
 must(sinks_http_request(startloc_25_14_endloc_25_28_internal_slash_fetch_slash_client_dot_go)).
+must(sinks_http_request(startloc_165_14_endloc_165_70_api_slash_avatar_slash_avatar_dot_go)).
+must(sinks_url_arg(startloc_165_14_endloc_165_70_api_slash_avatar_slash_avatar_dot_go, startloc_165_62_endloc_165_65_api_slash_avatar_slash_avatar_dot_go)).
+must(sinks_ssrf_url_arg_golang(startloc_25_14_endloc_25_28_internal_slash_fetch_slash_client_dot_go, startloc_25_23_endloc_25_26_internal_slash_fetch_slash_client_dot_go)).
 
-must_not(sinks_http_request_golang(startloc_26_14_endloc_26_45_internal_slash_fetch_slash_client_dot_go)).
+% the context passed beside the url is not the url
+must_not(sinks_url_arg(startloc_165_14_endloc_165_70_api_slash_avatar_slash_avatar_dot_go, startloc_165_41_endloc_165_44_api_slash_avatar_slash_avatar_dot_go)).
 must_not(sinks_http_request_golang(startloc_27_14_endloc_27_50_internal_slash_fetch_slash_client_dot_go)).
-must_not(sinks_http_request(startloc_26_14_endloc_26_45_internal_slash_fetch_slash_client_dot_go)).

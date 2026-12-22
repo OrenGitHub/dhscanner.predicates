@@ -3,6 +3,27 @@
 Semver, see [CONTRIBUTING.md](CONTRIBUTING.md#versioning). Every release
 records the kbgen version whose `kb_*` facts it targets ( `tests/kb_schema.pl` ).
 
+## v10.0.0
+
+Targets: dhscanner-kbgen 2.15.0 ( `kb_field_read_of_1st_party_dir_type/4` ).
+
+- `endpoints/golang/router.pl`: routes registered on any value
+  ( `kb_call_method_of_value`, e.g. `r := hs.RouteRegister` ), a handler
+  that is a method value ( `hs.Logout` : the method of that name whose `self`
+  receiver has the value's resolved type ; or `hs.Files.Handler`, a value
+  typed with another 1st party package's type : the method of that type in
+  that directory ), wrapped or not in a one arg adapter call
+  ( `routing.Wrap( hs.Star )` ). A method's user input is its param after
+  the receiver. `Any` routes every verb ( verb `unknown` ).
+- `sinks/ssrf/golang/native.pl`: `http.NewRequest` ( url arg 1 ) and
+  `http.NewRequestWithContext` ( url arg 2 ) are SSRF sinks too, the request
+  a handler builds is sent ; `sinks_ssrf_url_arg_golang/2`.
+- `sinks/open_redirects/golang/native.pl`: `http.Redirect` ( url arg 2 ).
+- `sinks/open_redirects/golang/grafana.pl`: the `Redirect` method of the
+  request context types, and the `response.Redirect` helper ( url arg 0 ).
+- `sinks/api.pl`: `sinks_url_arg/2`, the url arg of an SSRF or an open
+  redirect sink. `tests/host.pl`: the host also calls `sinks_url_arg/2`.
+
 ## v9.2.0
 
 Targets: dhscanner-kbgen 2.14.0 ( unchanged ).

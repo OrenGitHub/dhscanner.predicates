@@ -28,6 +28,8 @@
 :- [ 'predicates/sinks/files/csharp/native' ].
 :- [ 'predicates/sinks/ssrf/csharp/native' ].
 :- [ 'predicates/sinks/open_redirects/csharp/aspnet' ].
+:- [ 'predicates/sinks/open_redirects/golang/native' ].
+:- [ 'predicates/sinks/open_redirects/golang/grafana' ].
 :- [ 'predicates/sinks/db/csharp/efcore' ].
 :- [ 'predicates/sinks/db/php/eloquent' ].
 :- [ 'predicates/sinks/files/php/native' ].
@@ -68,6 +70,15 @@ sinks_ssrf(Call) :- sinks_ssrf_php(Call).
 % url. A sink with one is reached only through it ; a sink without one
 % ( a language whose catalog says nothing yet ) through any arg.
 sinks_ssrf_url_arg(Call, Arg) :- sinks_ssrf_url_arg_php(Call, Arg).
+sinks_ssrf_url_arg(Call, Arg) :- sinks_ssrf_url_arg_golang(Call, Arg).
+
+% sinks_url_arg( Call, Arg ) : the arg of an SSRF or open redirect sink that
+% holds its url. Hosts reach such a sink only through it : the request object
+% or a body passed beside the url does not choose where the request ( or the
+% browser ) goes.
+sinks_url_arg(Call, Arg) :- sinks_ssrf_url_arg(Call, Arg).
+sinks_url_arg(Call, Arg) :- sinks_open_redirect_url_arg_golang(Call, Arg).
+sinks_url_arg(Call, Arg) :- sinks_open_redirect_url_arg_grafana(Call, Arg).
 
 sinks_http_request(Call) :- sinks_http_request_golang(Call).
 
@@ -97,6 +108,8 @@ sinks_open_redirect(Call) :- sinks_open_redirect_java_servlet(Call).
 sinks_open_redirect(Call) :- sinks_open_redirect_java_spring(Call).
 sinks_open_redirect(Call) :- sinks_open_redirect_ruby_rails(Call).
 sinks_open_redirect(Call) :- sinks_open_redirect_csharp_aspnet(Call).
+sinks_open_redirect(Call) :- sinks_open_redirect_golang(Call).
+sinks_open_redirect(Call) :- sinks_open_redirect_grafana(Call).
 
 sinks_unsafe_deserialization(Call) :- sinks_unsafe_deserialization_ruby(Call).
 
