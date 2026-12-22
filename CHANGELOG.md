@@ -3,6 +3,23 @@
 Semver, see [CONTRIBUTING.md](CONTRIBUTING.md#versioning). Every release
 records the kbgen version whose `kb_*` facts it targets ( `tests/kb_schema.pl` ).
 
+## v10.1.0
+
+Targets: dhscanner-kbgen 2.15.0 ( unchanged ).
+
+- `sinks/db/java/jpa.pl`: `sinks_sql_text_arg_java/2`, the arg of a SQL sink
+  that holds the query text ( arg 0 ). The criteria api overload
+  `createQuery( criteriaQuery )` ( a param typed with a `jakarta` / `javax`
+  `persistence.criteria` query type ) takes no text and is no sink : its
+  values are bound parameters, even when the query object was built from a
+  request scoped context.
+- `sinks/api.pl`: `sinks_dangerous_arg/2`, the arg a value must reach to make
+  a sink dangerous : the url of an SSRF / open redirect sink
+  ( `sinks_url_arg/2` ) or the text of a SQL sink. Hosts reach such a sink
+  only through it ( the session or `EntityManager` it is called on does not
+  change what the query says ). `tests/host.pl`: the host also calls
+  `sinks_dangerous_arg/2`.
+
 ## v10.0.0
 
 Targets: dhscanner-kbgen 2.15.0 ( `kb_field_read_of_1st_party_dir_type/4` ).

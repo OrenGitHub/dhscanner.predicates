@@ -45,4 +45,5 @@ host_calls(sinks_open_redirect/1).
 host_calls(sinks_sqli/1).
 host_calls(sinks_ssrf/1).
 host_calls(sinks_url_arg/2).
+host_calls(sinks_dangerous_arg/2).
 host_calls(sinks_ssrf_url_arg/2).

@@ -80,6 +80,13 @@ sinks_url_arg(Call, Arg) :- sinks_ssrf_url_arg(Call, Arg).
 sinks_url_arg(Call, Arg) :- sinks_open_redirect_url_arg_golang(Call, Arg).
 sinks_url_arg(Call, Arg) :- sinks_open_redirect_url_arg_grafana(Call, Arg).
 
+% sinks_dangerous_arg( Call, Arg ) : the arg a value must reach to make the
+% sink dangerous, for a sink that has one : the url of an SSRF or open redirect
+% sink, the query text of a SQL sink. Hosts reach such a sink only through it ;
+% a sink without one through any arg.
+sinks_dangerous_arg(Call, Arg) :- sinks_url_arg(Call, Arg).
+sinks_dangerous_arg(Call, Arg) :- sinks_sql_text_arg_java(Call, Arg).
+
 sinks_http_request(Call) :- sinks_http_request_golang(Call).
 
 sinks_arbitrary_file_read(Call) :- sinks_arbitrary_file_read_nodejs(Call).

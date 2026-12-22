@@ -24,11 +24,42 @@
 % a const string with a bound parameter ( runner #119 ).
 %
 % No taint check here, dataflow is composed on top.
+%
+% sinks_sql_text_arg_java( Call, Arg ) : the arg that holds the query text,
+% arg 0 of every call above. A value reaches such a sink only through its
+% text : the `EntityManager` / `Session` the call is made on ( built from a
+% request scoped context ) or a parameter bound later does not change what
+% the query says.
 % -----------------------------------------------------------------------------
+
+:- dynamic kb_arg_i_for_call/3.
+:- dynamic kb_param_has_resolved_type/2.
+
+sinks_sql_text_arg_java(Call, Arg) :-
+    sinks_sqli_java_jpa(Call),
+    kb_arg_i_for_call(Arg, 0, Call).
 
 sinks_sqli_java_jpa(Call) :-
     kb_call_resolved(Call, Fqn),
-    java_sql_text_fqn(Fqn).
+    java_sql_text_fqn(Fqn),
+    \+ java_criteria_query_call(Call).
+
+% `session.createQuery( criteriaQuery )` : the criteria api's overload takes a
+% query object, not text. Its values are bound parameters, so it cannot be
+% injected, even when the query object was built from a request scoped
+% context ( `getCriteriaBuilder( context )` ). The arg is a param typed with
+% one of the criteria query types ( the arg of a param is the param itself ).
+java_criteria_query_call(Call) :-
+    kb_arg_i_for_call(Arg, 0, Call),
+    kb_param_has_resolved_type(Arg, Type),
+    java_criteria_query_type(Type).
+
+java_criteria_query_type('jakarta.persistence.criteria.CriteriaQuery').
+java_criteria_query_type('jakarta.persistence.criteria.CriteriaUpdate').
+java_criteria_query_type('jakarta.persistence.criteria.CriteriaDelete').
+java_criteria_query_type('javax.persistence.criteria.CriteriaQuery').
+java_criteria_query_type('javax.persistence.criteria.CriteriaUpdate').
+java_criteria_query_type('javax.persistence.criteria.CriteriaDelete').
 
 java_sql_text_fqn(Fqn) :-
     java_sql_text_method_suffix(Suffix),
