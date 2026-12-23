@@ -1,6 +1,7 @@
 :- style_check(-singleton).
 :- dynamic kb_param_has_resolved_type/2.
 :- dynamic kb_param_i_of_callable/3.
+:- dynamic kb_var_has_resolved_type/2.
 
 % -----------------------------------------------------------------------------
 % callgraph_call_fits( Call, Callee )
@@ -21,9 +22,14 @@
 % ( `callgraph_types_disjoint/2` ). An unknown type on either side fits :
 % the edge stays, so a lookup never drops a callee it cannot rule out.
 %
-% Known arg types : an arg that is a param of the caller, by its declared
-% type ( `kb_param_has_resolved_type/2`, `kb_arg_i_for_call/3` names the
-% param itself ). The parsers give the `java.lang` types and the primitives
+% Known arg types : an arg that is a param or a local of the caller, by its
+% declared type ( `kb_param_has_resolved_type/2`, `kb_var_has_resolved_type/2` ,
+% `kb_arg_i_for_call/3` names the param / the local's declaration itself ) :
+%
+%     String in = body.get( "in" ).asText();      a local, 'java.lang.String'
+%     JacksonUtil.toJsonNode( in );
+%
+% The parsers give the `java.lang` types and the primitives
 % stable fqns ( `java.lang.String`, `int` as `java.lang.Integer` ).
 %
 % Only a final `java.lang` scalar ( `callgraph_java_scalar/2` ) is ever
@@ -41,11 +47,14 @@ callgraph_call_fits(Call, Callee) :-
 
 callgraph_call_misfits(Call, Callee) :-
     kb_arg_i_for_call(Arg, Index, Call),
-    kb_param_has_resolved_type(Arg, ArgType),
+    callgraph_arg_type(Arg, ArgType),
     kb_param_i_of_callable(Param, Index, Callee),
     kb_param_has_resolved_type(Param, ParamType),
     callgraph_types_disjoint(ArgType, ParamType),
     !.
+
+callgraph_arg_type(Arg, Type) :- kb_param_has_resolved_type(Arg, Type).
+callgraph_arg_type(Arg, Type) :- kb_var_has_resolved_type(Arg, Type).
 
 % no value of the one type can be passed as the other : one of them is a
 % final java.lang scalar, and the other is neither the same kind of scalar

@@ -1,7 +1,7 @@
 % -----------------------------------------------------------------------------
 % kb_* fact vocabulary this release of dhscanner.predicates targets.
 %
-% Target : dhscanner-kbgen 2.15.0 ( Hackage ). Every fact kbgen emits is listed
+% Target : dhscanner-kbgen 2.16.0 ( Hackage ). Every fact kbgen emits is listed
 % here, with its arity, as `dynamic` + `discontiguous`, so that :
 %
 %   - a fixture kb only has to state the facts it cares about ; a catalog
@@ -66,5 +66,6 @@ kb_schema_fact(kb_param_has_resolved_type/2).
 kb_schema_fact(kb_param_i_of_callable/3).
 kb_schema_fact(kb_return_value_of_call/2).
 kb_schema_fact(kb_top_level_if_then_else_gadget/4).
+kb_schema_fact(kb_var_has_resolved_type/2).
 
 :- forall(kb_schema_fact(PI), ( dynamic(PI), discontiguous(PI) )).

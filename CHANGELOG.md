@@ -3,6 +3,16 @@
 Semver, see [CONTRIBUTING.md](CONTRIBUTING.md#versioning). Every release
 records the kbgen version whose `kb_*` facts it targets ( `tests/kb_schema.pl` ).
 
+## v11.0.0
+
+Targets: dhscanner-kbgen 2.16.0 ( `kb_var_has_resolved_type/2` ).
+
+- `callgraph/java/overload.pl`: an arg's static type also comes from a local's
+  declared type ( `kb_var_has_resolved_type/2` ) : `String in = body.get( "in" ).asText();
+  toJsonNode( in )` binds `toJsonNode( String )`, no longer `toJsonNode( Path )`.
+  Needs codegen's declared local types ( a declared type that names an import
+  wins over the initializer's ).
+
 ## v10.2.0
 
 Targets: dhscanner-kbgen 2.15.0 ( unchanged ).

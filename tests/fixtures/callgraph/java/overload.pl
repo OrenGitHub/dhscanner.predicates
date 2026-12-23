@@ -63,6 +63,12 @@ kb_param_has_resolved_type(startloc_5_37_endloc_5_48_web_slash_RpcController_dot
 kb_param_i_of_callable(startloc_5_50_endloc_5_59_web_slash_RpcController_dot_java, 2, startloc_5_5_endloc_10_6_web_slash_RpcController_dot_java).
 kb_param_has_resolved_type(startloc_5_50_endloc_5_59_web_slash_RpcController_dot_java, 'java.nio.file.Path').
 
+% String in = body.get( "in" ).asText();  JacksonUtil.toJsonNode( in ) :6
+kb_var_has_resolved_type(startloc_6_9_endloc_6_44_web_slash_RpcController_dot_java, 'java.lang.String').
+kb_called_from(startloc_6_50_endloc_6_75_web_slash_RpcController_dot_java, startloc_5_5_endloc_10_6_web_slash_RpcController_dot_java).
+kb_call_method_of_1st_party_imported_name(startloc_6_50_endloc_6_75_web_slash_RpcController_dot_java, 'toJsonNode', 'JacksonUtil', 'util/JacksonUtil.java').
+kb_arg_i_for_call(startloc_6_9_endloc_6_44_web_slash_RpcController_dot_java, 0, startloc_6_50_endloc_6_75_web_slash_RpcController_dot_java).
+
 % JacksonUtil.toJsonNode( requestBody ) :7
 kb_called_from(startloc_7_9_endloc_7_45_web_slash_RpcController_dot_java, startloc_5_5_endloc_10_6_web_slash_RpcController_dot_java).
 kb_call_method_of_1st_party_imported_name(startloc_7_9_endloc_7_45_web_slash_RpcController_dot_java, 'toJsonNode', 'JacksonUtil', 'util/JacksonUtil.java').
@@ -96,3 +102,8 @@ must_not(callgraph_call_fits(startloc_9_9_endloc_9_36_web_slash_RpcController_do
 must(callgraph_java_dispatch(startloc_5_5_endloc_10_6_web_slash_RpcController_dot_java, startloc_10_5_endloc_12_6_util_slash_JacksonUtil_dot_java)).
 must_not(dataflow_arg_to_param(startloc_5_17_endloc_5_35_web_slash_RpcController_dot_java, startloc_20_39_endloc_20_48_util_slash_JacksonUtil_dot_java)).
 must(dataflow_arg_to_param(startloc_5_17_endloc_5_35_web_slash_RpcController_dot_java, startloc_10_39_endloc_10_51_util_slash_JacksonUtil_dot_java)).
+
+% a String local binds toJsonNode( String ), never toJsonNode( Path )
+must(callgraph_call_fits(startloc_6_50_endloc_6_75_web_slash_RpcController_dot_java, startloc_10_5_endloc_12_6_util_slash_JacksonUtil_dot_java)).
+must_not(callgraph_call_fits(startloc_6_50_endloc_6_75_web_slash_RpcController_dot_java, startloc_20_5_endloc_22_6_util_slash_JacksonUtil_dot_java)).
+must_not(dataflow_arg_to_param(startloc_6_9_endloc_6_44_web_slash_RpcController_dot_java, startloc_20_39_endloc_20_48_util_slash_JacksonUtil_dot_java)).
