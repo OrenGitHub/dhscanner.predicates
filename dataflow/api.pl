@@ -135,6 +135,7 @@ dataflow_inter_step(From, To) :- dataflow_dispatch_arg_to_param_nodejs(From, To)
 dataflow_arg_to_param(Arg, Param) :-
     kb_arg_i_for_call(Arg, Index, Call),
     dataflow_inter_callee(Call, Callee),
+    callgraph_call_fits(Call, Callee),
     dataflow_param_index(Callee, Index, ParamIndex),
     kb_param_i_of_callable(Param, ParamIndex, Callee).
 

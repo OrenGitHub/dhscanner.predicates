@@ -1,6 +1,7 @@
 :- style_check(-singleton).
 
 :- [ 'predicates/callgraph/java/dispatch' ].
+:- [ 'predicates/callgraph/java/overload' ].
 :- [ 'predicates/callgraph/golang/dispatch' ].
 :- [ 'predicates/callgraph/nodejs/dispatch' ].
 :- [ 'predicates/callgraph/class_method' ].

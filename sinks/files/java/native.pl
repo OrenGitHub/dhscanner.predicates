@@ -1,4 +1,5 @@
 :- style_check(-singleton).
+:- dynamic kb_param_has_resolved_type/2.
 
 % -----------------------------------------------------------------------------
 % Java file sinks : java.io, java.nio.file.Files and commons-io FileUtils.
@@ -26,6 +27,31 @@ sinks_arbitrary_file_read_java(Call) :-
     kb_call_resolved(Call, Fqn),
     java_file_read_fqn(Fqn).
 
+% ImageIO.read( File | URL | InputStream | ImageInputStream ) : javax.imageio,
+% java SE ( java.desktop ). The kb fqn carries no overload : the File one opens
+% the path, eg ImageIO.read( new File( base + "/" + name ) ), a stream one only
+% decodes bytes already read, eg ImageIO.read( new ByteArrayInputStream( data ) )
+% ( ThingsBoard `dao/util/ImageUtils.java` ), so a call whose arg 0 is a stream
+% is no sink. The stream's own source, a `new FileInputStream( path )`, is a
+% sink by itself.
+sinks_arbitrary_file_read_java(Call) :-
+    kb_call_resolved(Call, 'javax.imageio.ImageIO.read'),
+    \+ java_imageio_read_of_stream(Call).
+
+java_imageio_read_of_stream(Call) :-
+    kb_arg_i_for_call(Arg, 0, Call),
+    (   kb_call_resolved(Arg, Fqn)
+    ;   kb_param_has_resolved_type(Arg, Fqn)
+    ),
+    java_stream_fqn(Fqn),
+    !.
+
+java_stream_fqn('java.io.InputStream').
+java_stream_fqn('java.io.ByteArrayInputStream').
+java_stream_fqn('java.io.BufferedInputStream').
+java_stream_fqn('javax.imageio.stream.ImageInputStream').
+java_stream_fqn('javax.imageio.ImageIO.createImageInputStream').
+
 sinks_arbitrary_file_write_java(Arg) :-
     kb_arg_i_for_call(Arg, 0, Call),
     kb_call_resolved(Call, Fqn),
@@ -48,10 +74,6 @@ java_file_read_fqn('org.apache.commons.io.FileUtils.readFileToString').
 java_file_read_fqn('org.apache.commons.io.FileUtils.readFileToByteArray').
 java_file_read_fqn('org.apache.commons.io.FileUtils.readLines').
 java_file_read_fqn('org.apache.commons.io.FileUtils.openInputStream').
-% ImageIO.read( File | URL | InputStream | ImageInputStream ) : javax.imageio,
-% java SE ( java.desktop ). The kb fqn carries no overload, so all four match ;
-% the File one opens the path, eg ImageIO.read( new File( base + "/" + name ) ).
-java_file_read_fqn('javax.imageio.ImageIO.read').
 
 java_file_write_fqn('java.io.FileOutputStream').
 java_file_write_fqn('java.io.FileWriter').

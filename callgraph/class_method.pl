@@ -96,4 +96,5 @@ callgraph_enclosing_method(Lambda, Method) :-
 
 callgraph_class_method(Caller, Callee) :-
     kb_called_from(Call, Caller),
-    callgraph_class_method_callee(Call, Callee).
+    callgraph_class_method_callee(Call, Callee),
+    callgraph_call_fits(Call, Callee).

@@ -28,8 +28,9 @@
 % where the lookup takes the nearest definition walking up the supers - so an
 % implementation inherited from a base outside the declared class tree counts
 % too ( `CollectionDAOImpl.findByLegacyId` lives in `AbstractHibernateDSODAO` ).
-% Overloads are not told apart : every method of that name in the nearest
-% defining class is a callee.
+% Overloads are told apart by the args' types where they are known
+% ( `callgraph_call_fits/2`, `overload.pl` ) : else every method of that
+% name in the nearest defining class is a callee.
 %
 % The 1st party facts exist because the cli maps java imports to repo files
 % by their package declaration ( runner #119 ).
@@ -39,7 +40,8 @@ callgraph_java_dispatch(Caller, Callee) :-
     kb_called_from(Call, Caller),
     callgraph_java_receiver_class(Call, Class, Method),
     callgraph_java_dispatch_class(Class, Dispatched),
-    callgraph_java_lookup(Dispatched, Method, Callee).
+    callgraph_java_lookup(Dispatched, Method, Callee),
+    callgraph_call_fits(Call, Callee).
 
 callgraph_java_receiver_class(Call, Class, Method) :-
     kb_call_method_of_1st_party_imported_name(Call, Method, ClassName, File),

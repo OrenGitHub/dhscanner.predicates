@@ -3,6 +3,25 @@
 Semver, see [CONTRIBUTING.md](CONTRIBUTING.md#versioning). Every release
 records the kbgen version whose `kb_*` facts it targets ( `tests/kb_schema.pl` ).
 
+## v10.2.0
+
+Targets: dhscanner-kbgen 2.15.0 ( unchanged ).
+
+- `callgraph/java/overload.pl`: `callgraph_call_fits/2`, java overloads told
+  apart by the args' static types. A call binds a method of its name unless
+  some arg's type is known ( `kb_param_has_resolved_type/2` of the arg, a
+  param of the caller ) , the type of the param at that index is known, and
+  one of the two is a final `java.lang` scalar the other cannot pass as
+  ( `String` into a `Path`, a number into a `Device` ) . An unknown type on
+  either side fits. `JacksonUtil.toJsonNode( requestBody )` with a `String`
+  binds `toJsonNode( String )`, no longer `toJsonNode( Path )` and its
+  `Files.readAllBytes`. Applied to java dispatch, class method calls and the
+  arg to param dataflow step. Needs the parsers' `java.lang` fqns ( parsers
+  1.1.84 ) to fire.
+- `sinks/files/java/native.pl`: `ImageIO.read` is a file read only when its
+  arg 0 is not a stream ( `new ByteArrayInputStream( data )`, a param typed
+  `InputStream` ) : a stream one decodes bytes already read.
+
 ## v10.1.0
 
 Targets: dhscanner-kbgen 2.15.0 ( unchanged ).
