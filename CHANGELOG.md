@@ -3,6 +3,18 @@
 Semver, see [CONTRIBUTING.md](CONTRIBUTING.md#versioning). Every release
 records the kbgen version whose `kb_*` facts it targets ( `tests/kb_schema.pl` ).
 
+## v11.1.0
+
+Targets: dhscanner-kbgen 2.16.0 ( unchanged ).
+
+- `endpoints/nodejs/ghost.pl`: Ghost api-framework controllers. An action is
+  an object literal method named `query` whose first param is `frame`
+  ( `browse: { query(frame) { .. } }` ) ; `frame` ( `frame.data`,
+  `frame.options` ) is its user input. By the convention, like Koa : the
+  route table wires actions by value through a pipeline, so verb `unknown`,
+  url `{?}`. Needs the parsers' object literal method name as param 0
+  ( TypeScript, and JavaScript from parsers 1.1.85 ) .
+
 ## v11.0.0
 
 Targets: dhscanner-kbgen 2.16.0 ( `kb_var_has_resolved_type/2` ).

@@ -5,6 +5,7 @@
 :- [ 'predicates/endpoints/nodejs/nextjs' ].
 :- [ 'predicates/endpoints/nodejs/express' ].
 :- [ 'predicates/endpoints/nodejs/koa' ].
+:- [ 'predicates/endpoints/nodejs/ghost' ].
 :- [ 'predicates/endpoints/nodejs/nestjs' ].
 :- [ 'predicates/endpoints/golang/echo' ].
 :- [ 'predicates/endpoints/golang/router' ].
@@ -43,6 +44,7 @@ endpoints_user_input(UserInput) :- endpoints_user_input_tornado(UserInput).
 endpoints_user_input(UserInput) :- endpoints_user_input_nextjs(UserInput).
 endpoints_user_input(UserInput) :- endpoints_user_input_express(UserInput).
 endpoints_user_input(UserInput) :- endpoints_user_input_koa(UserInput).
+endpoints_user_input(UserInput) :- endpoints_user_input_ghost(UserInput).
 endpoints_user_input(UserInput) :- endpoints_user_input_nestjs(UserInput).
 endpoints_user_input(UserInput) :- endpoints_user_input_echo(UserInput).
 endpoints_user_input(UserInput) :- endpoints_user_input_golang(UserInput).
@@ -75,6 +77,7 @@ endpoints_http(Handler, unknown, Request, '{?}') :-
     endpoints_http_servlet(Handler, Request),
     \+ endpoints_http_known_verb(Handler).
 endpoints_http(Handler, unknown, Ctx, '{?}') :- endpoints_http_koa(Handler, Ctx).
+endpoints_http(Handler, unknown, Frame, '{?}') :- endpoints_http_ghost(Handler, Frame).
 
 endpoints_http_known_verb(Handler) :-
     member(Verb, [get, post, put, delete, patch]),
