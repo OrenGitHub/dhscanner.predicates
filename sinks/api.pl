@@ -20,6 +20,7 @@
 :- [ 'predicates/sinks/db/golang/xorm' ].
 :- [ 'predicates/sinks/db/nodejs/prisma' ].
 :- [ 'predicates/sinks/db/nodejs/typeorm' ].
+:- [ 'predicates/sinks/db/nodejs/knex' ].
 :- [ 'predicates/sinks/db/java/jpa' ].
 :- [ 'predicates/sinks/db/python/django' ].
 :- [ 'predicates/sinks/db/ruby/mini_sql' ].
@@ -40,6 +41,7 @@ sinks_cmd_exec(Call) :- sinks_cmd_exec_golang(Call).
 sinks_sqli(Call) :- sinks_sqli_php_yii(Call).
 sinks_sqli(Call) :- sinks_sqli_nodejs_prisma(Call).
 sinks_sqli(Call) :- sinks_sqli_nodejs_typeorm(Call).
+sinks_sqli(Call) :- sinks_sqli_nodejs_knex(Call).
 sinks_sqli(Call) :- sinks_sqli_java_jpa(Call).
 sinks_sqli(Call) :- sinks_sqli_python_django(Call).
 sinks_sqli(Call) :- sinks_sqli_ruby_mini_sql(Call).
@@ -71,6 +73,7 @@ sinks_ssrf(Call) :- sinks_ssrf_php(Call).
 % ( a language whose catalog says nothing yet ) through any arg.
 sinks_ssrf_url_arg(Call, Arg) :- sinks_ssrf_url_arg_php(Call, Arg).
 sinks_ssrf_url_arg(Call, Arg) :- sinks_ssrf_url_arg_golang(Call, Arg).
+sinks_ssrf_url_arg(Call, Arg) :- sinks_ssrf_url_arg_nodejs(Call, Arg).
 
 % sinks_url_arg( Call, Arg ) : the arg of an SSRF or open redirect sink that
 % holds its url. Hosts reach such a sink only through it : the request object
@@ -86,6 +89,7 @@ sinks_url_arg(Call, Arg) :- sinks_open_redirect_url_arg_grafana(Call, Arg).
 % a sink without one through any arg.
 sinks_dangerous_arg(Call, Arg) :- sinks_url_arg(Call, Arg).
 sinks_dangerous_arg(Call, Arg) :- sinks_sql_text_arg_java(Call, Arg).
+sinks_dangerous_arg(Call, Arg) :- sinks_sql_text_arg_nodejs_knex(Call, Arg).
 
 sinks_http_request(Call) :- sinks_http_request_golang(Call).
 
@@ -104,6 +108,7 @@ sinks_arbitrary_file_write(Arg) :- sinks_arbitrary_file_write_csharp(Arg).
 sinks_arbitrary_file_write(Arg) :- sinks_arbitrary_file_write_golang(Arg).
 
 sinks_arbitrary_file_deletion(Call) :- sinks_arbitrary_file_deletion_golang(Call).
+sinks_arbitrary_file_deletion(Call) :- sinks_arbitrary_file_deletion_nodejs(Call).
 sinks_arbitrary_file_deletion(Call) :- sinks_arbitrary_file_deletion_java(Call).
 sinks_arbitrary_file_deletion(Call) :- sinks_arbitrary_file_deletion_python(Call).
 sinks_arbitrary_file_deletion(Call) :- sinks_arbitrary_file_deletion_csharp(Call).

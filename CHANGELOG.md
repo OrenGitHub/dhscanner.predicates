@@ -12,8 +12,25 @@ Targets: dhscanner-kbgen 2.16.0 ( unchanged ).
   ( `browse: { query(frame) { .. } }` ) ; `frame` ( `frame.data`,
   `frame.options` ) is its user input. By the convention, like Koa : the
   route table wires actions by value through a pipeline, so verb `unknown`,
-  url `{?}`. Needs the parsers' object literal method name as param 0
-  ( TypeScript, and JavaScript from parsers 1.1.85 ) .
+  url `{?}`. Needs the parsers' object literal method name as param 0.
+- `callgraph/nodejs/module.pl`: calls into required modules.
+  `callgraph_module_function/2` : `x.f()` on a whole required module calls
+  its function `f` ( a function, or a top level variable holding a lambda ) .
+  `callgraph_module_export/2` : a call through a module's exported value
+  ( `themeService.api.getZip()` into `module.exports = { api: { getZip:
+  storage.getZip } }` , followed into the other module ) . Both bind their
+  args for the dataflow ( `dataflow_inter_callee/2` ) . Need parsers 1.1.85
+  ( relative requires as 1st party imports, `[kv]` object properties,
+  `[module_exports]` ) .
+- Node sinks : `fs` / `fs/promises` / `fs-extra` reads, writes ( path arg, or
+  the destination of a copy / move / rename ) and deletes
+  ( `sinks_arbitrary_file_deletion_nodejs/1` , new ) ; SSRF through `got`,
+  `axios`, `node-fetch`, `undici`, `request`, `superagent`,
+  `@tryghost/request`, `http` / `https` ( url = arg 0, `sinks_ssrf_url_arg` ) ;
+  express `res.redirect` on the handler's `res` param ; knex raw SQL
+  ( `raw`, `whereRaw`, `orderByRaw`, .. ) whose text is not a constant
+  string ( `sinks/db/nodejs/knex.pl` , new ; text = arg 0 ,
+  `sinks_dangerous_arg` ) .
 
 ## v11.0.0
 

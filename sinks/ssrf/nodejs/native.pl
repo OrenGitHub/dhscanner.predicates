@@ -1,27 +1,51 @@
 :- style_check(-singleton).
 
 % -----------------------------------------------------------------------------
-% sinks_ssrf_nodejs_fetch( Call )
-%
-% The bare WHATWG `fetch(url, opts?)` global in Node.js 18+ / browsers.
-% The parser instrumentation `instrumentNodejsFetchFn` in
-% `TsParserActions.hs` pins this global to the FQN `nodejs.fetch` by
-% prepending a synthetic `import { fetch } from 'nodejs'` to every TS
-% file (mirrors the existing Request / Response / URL treatment).
-%
-% The explicit `import fetch from "node-fetch"` form resolves to the
-% distinct FQN `node-fetch.fetch` via the regular 3rd-party import
-% pipeline ; keep that as a separate clause here if / when the first
-% real sink site uses it.
-%
-% First end-to-end sensor on formbricks v3.16.0 : the Slack OAuth
-% callback endpoint `GET /api/v1/integrations/slack/callback`
-% (`apps/web/app/api/v1/integrations/slack/callback/route.ts:42`)
-% calls `fetch("https://slack.com/api/oauth.v2.access", {...})` --
-% a hardcoded-URL outbound HTTP call that fits the SSRF SINK shape
-% structurally (we do NOT taint-check the URL argument here, same
-% way `sinks_ssrf_python/1` matches every `requests.post`
-% call regardless of URL argument).
+% Node outbound http sinks : the `fetch` global, `node-fetch`, `undici`,
+% `got`, `axios`, `request`, `superagent`, `@tryghost/request` and the
+% `http` / `https` modules. The url is arg 0 ( an axios / got options
+% object there carries it too ) .
+% -----------------------------------------------------------------------------
 
 sinks_ssrf_nodejs_fetch(Call) :-
     kb_call_resolved(Call, 'nodejs.fetch').
+
+sinks_ssrf_nodejs_fetch(Call) :-
+    nodejs_http_client_fqn(Fqn),
+    kb_call_resolved(Call, Fqn).
+
+sinks_ssrf_url_arg_nodejs(Call, Arg) :-
+    sinks_ssrf_nodejs_fetch(Call),
+    kb_arg_i_for_call(Arg, 0, Call).
+
+nodejs_http_client_fqn('node-fetch').
+nodejs_http_client_fqn('node-fetch.fetch').
+nodejs_http_client_fqn('node-fetch.default').
+nodejs_http_client_fqn('undici.fetch').
+nodejs_http_client_fqn('undici.request').
+nodejs_http_client_fqn('got').
+nodejs_http_client_fqn('got.default').
+nodejs_http_client_fqn('axios').
+nodejs_http_client_fqn('axios.default').
+nodejs_http_client_fqn('request').
+nodejs_http_client_fqn('@tryghost/request').
+nodejs_http_client_fqn('http.request').
+nodejs_http_client_fqn('http.get').
+nodejs_http_client_fqn('https.request').
+nodejs_http_client_fqn('https.get').
+nodejs_http_client_fqn(Fqn) :-
+    nodejs_http_client_module(M), nodejs_http_method(F), atomic_list_concat([M, F], '.', Fqn).
+
+nodejs_http_client_module('got').
+nodejs_http_client_module('axios').
+nodejs_http_client_module('request').
+nodejs_http_client_module('superagent').
+
+nodejs_http_method(get).
+nodejs_http_method(post).
+nodejs_http_method(put).
+nodejs_http_method(patch).
+nodejs_http_method(delete).
+nodejs_http_method(head).
+nodejs_http_method(request).
+nodejs_http_method(stream).

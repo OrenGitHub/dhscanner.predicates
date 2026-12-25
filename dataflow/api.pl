@@ -208,6 +208,10 @@ dataflow_inter_callee(Call, Func) :-
     kb_func_def(Func, FuncName, FuncDefinedInFile, _).
 dataflow_inter_callee(Call, Method) :-
     callgraph_class_method_callee(Call, Method).
+dataflow_inter_callee(Call, Func) :-
+    callgraph_module_function_callee(Call, Func).
+dataflow_inter_callee(Call, Func) :-
+    callgraph_module_export_callee(Call, Func).
 dataflow_inter_callee(Call, Constructor) :-
     dataflow_inter_callee_laravel_job(Call, Constructor).
 
